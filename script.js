@@ -162,7 +162,7 @@
       highlightIdxs: [3, 5, 6, 8]
     },
     mlops: {
-      callout: "Ranked #30 worldwide on Kaggle with 40 medals; enforces reproducible Linux CI/CD, serialized train-inference feature parity, Gunicorn/systemd daemonization, and distributed data pipelines.",
+      callout: "Kaggle Notebooks Master (Ranked #30 worldwide with 40 medals); enforces reproducible Linux CI/CD, serialized train-inference feature parity, Gunicorn/systemd daemonization, and distributed data pipelines.",
       highlightIdxs: [1, 3, 5, 7, 9]
     }
   };
@@ -813,11 +813,11 @@
     const plainResume = `AMAN ATAR
 Maharashtra, India (Open to Pune, Bengaluru, Mumbai, Hyderabad & Remote)
 Email: ataraman9@gmail.com | Portfolio: https://amanatar.github.io
-GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (#30 Worldwide)
+GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (Kaggle Notebooks Master)
 LinkedIn: https://www.linkedin.com/in/aman-atar
 
 SUMMARY:
-Machine Learning & Quantitative Systems Engineer pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 0.40 ms PyTorch Differential ML option pricers verified on Ubuntu 24.04 CI.
+Machine Learning & Quantitative Systems Engineer and Kaggle Notebooks Master pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 0.40 ms PyTorch Differential ML option pricers verified on Ubuntu 24.04 CI.
 
 TECHNICAL SKILLS:
 - Machine Learning & Quant: Python, PyTorch, scikit-learn, LightGBM, XGBoost, CatBoost, LinearSVC, Differential ML (Sobolev Loss), Conformal Prediction (CQR), Carr-Madan FFT, Bates SVJD, HMM Regime Detection, Soft-Sinkhorn Optimal Transport
@@ -853,7 +853,7 @@ EDUCATION:
 - Punyashlok Ahilyadevi Holkar Solapur University — Bachelor of Computer Applications (BCA) | Graduated June 2025
 
 HONORS & CERTIFICATIONS:
-- Kaggle Notebooks Expert: Global Rank #30 / 58,650+ (Top 0.05%, 40 Medals, 2,800+ upvotes).
+- Kaggle Notebooks Master: Global Rank #30 / 58,650+ (Top 0.05%, 40 Medals, 2,800+ upvotes).
 - WorldQuant BRAIN Challenge: Gold Level (Alpha Research).
 - DataTalks.Club Data Engineering Zoomcamp (2026 Cohort).`;
 
