@@ -907,7 +907,7 @@
 
   copyPlainResumeBtn?.addEventListener("click", async () => {
     const plainResume = `AMAN ATAR
-Maharashtra, India (Open to Pune, Bengaluru, Mumbai, Hyderabad & Remote) | +91-7620277984
+Maharashtra, India (Open to Pune, Bengaluru, Mumbai, Hyderabad & Remote)
 Email: ataraman9@gmail.com | Portfolio: https://amanatar.github.io
 GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (Kaggle Notebooks Master)
 LinkedIn: https://www.linkedin.com/in/aman-atar
