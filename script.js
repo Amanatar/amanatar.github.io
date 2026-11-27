@@ -1,6 +1,6 @@
 /**
- * AMAN ATAR — @FOLIO 26 SWISS KINETIC + BENTO STUDIO INTERACTIVE ENGINE
- * Zero frameworks. Pure vanilla JS. 60 FPS Canvas. Full WCAG AA keyboard & ARIA support.
+ * AMAN ATAR — NOCTURNE MONOGRAPH & QUANTITATIVE OBSERVATORY ENGINE
+ * Pure vanilla ES6 JS. High-DPI 60 FPS Canvas. Keyboard & ARIA accessible.
  */
 
 (() => {
@@ -18,7 +18,7 @@
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
-      }).format(new Date());
+      }).format(new Date()) + " IST";
     } catch {
       clockEl.textContent = "IST Active";
     }
@@ -27,7 +27,7 @@
   setInterval(updateClock, 30000);
 
   // ---------------------------------------------------------
-  // 2. Theme Toggle (Obsidian <-> Paper)
+  // 2. Theme Duality Toggle (Obsidian <-> Paper)
   // ---------------------------------------------------------
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
@@ -55,115 +55,250 @@
   // ---------------------------------------------------------
   // 3. Cursor-Tracking Border Spotlight
   // ---------------------------------------------------------
-  const initSpotlights = () => {
-    const cards = document.querySelectorAll(".spotlight-card, .work-row, .bento-card, .trust-card");
-    cards.forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
-      });
+  document.querySelectorAll(".spotlight-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
     });
-  };
-  initSpotlights();
-
-  // ---------------------------------------------------------
-  // 4. Hero Stochastic Canvas: "Hidden Harmony"
-  // ---------------------------------------------------------
-  const heroCanvas = document.getElementById("harmony-canvas");
-  const noiseSlider = document.getElementById("noise-slider");
-  const noiseVal = document.getElementById("noise-val");
-  let filterStrength = 0.35;
-
-  noiseSlider?.addEventListener("input", (e) => {
-    const v = Number(e.target.value);
-    filterStrength = v / 100;
-    if (noiseVal) noiseVal.textContent = `${v}%`;
   });
 
-  if (heroCanvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const ctx = heroCanvas.getContext("2d");
-    let w = 0, h = 0, t = 0, visible = true;
-    const paths = Array.from({ length: 16 }, (_, i) => ({
-      phase: (i / 16) * Math.PI * 2,
-      speed: 0.0035 + (i % 4) * 0.0011,
-      offset: (i - 7.5) * 14,
-    }));
+  // ---------------------------------------------------------
+  // 4. Hero Stochastic Observatory Canvas (#harmony-canvas)
+  // ---------------------------------------------------------
+  const heroCanvas = document.getElementById("harmony-canvas");
+  const obsWrap = document.getElementById("obs-canvas-wrap");
+  const noiseSlider = document.getElementById("noise-slider");
+  const noiseVal = document.getElementById("noise-val");
+  const obsReadout = document.getElementById("obs-readout");
+  const obsEqDisplay = document.getElementById("obs-eq-display");
+  const obsModeBtns = document.querySelectorAll(".obs-mode-btn");
 
-    const resize = () => {
+  let filterStrength = 0.35;
+  let obsMode = "filtration"; // filtration | eigen | phase
+  let pointerX = -999;
+  let pointerY = -999;
+
+  const modeEquations = {
+    filtration: '<span class="math-sym">dS</span><sub>t</sub> = <span class="math-sym">μdt</span> + <span class="math-sym">σ</span>(<span class="math-sym">F</span><sub>t</sub>)<span class="math-sym">dW</span><sub>t</sub> + <span class="math-sym">JdN</span><sub>t</sub>',
+    eigen: '<span class="math-sym">ψ</span>(<span class="math-sym">x,t</span>) = Σ<sub>k</sub> <span class="math-sym">λ</span><sub>k</sub> <span class="math-sym">v</span><sub>k</sub>(<span class="math-sym">x</span>) cos(<span class="math-sym">ω</span><sub>k</sub><span class="math-sym">t</span>)',
+    phase: '<span class="math-sym">dx/dt</span> = −<span class="math-sym">γx</span> − <span class="math-sym">∇V</span>(<span class="math-sym">x,y</span>)'
+  };
+
+  const updateReadout = () => {
+    const pct = Math.round(filterStrength * 100);
+    const snr = (-1.5 + filterStrength * 16.2).toFixed(1);
+    if (noiseVal) noiseVal.textContent = `${pct}%`;
+    if (obsReadout) {
+      obsReadout.textContent = `SNR ${snr >= 0 ? "+" : ""}${snr} dB · Var Reduc ${pct}%`;
+    }
+  };
+
+  noiseSlider?.addEventListener("input", (e) => {
+    filterStrength = Number(e.target.value) / 100;
+    updateReadout();
+  });
+
+  obsModeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      obsModeBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      obsMode = btn.getAttribute("data-obsmode") || "filtration";
+      if (obsEqDisplay && modeEquations[obsMode]) {
+        obsEqDisplay.innerHTML = modeEquations[obsMode];
+      }
+    });
+  });
+
+  obsWrap?.addEventListener("mousemove", (e) => {
+    const r = obsWrap.getBoundingClientRect();
+    pointerX = e.clientX - r.left;
+    pointerY = e.clientY - r.top;
+  });
+
+  obsWrap?.addEventListener("mouseleave", () => {
+    pointerX = -999;
+    pointerY = -999;
+  });
+
+  if (heroCanvas) {
+    const ctx = heroCanvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, t = 0, visible = true;
+
+    const resizeHero = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = heroCanvas.clientWidth;
-      h = heroCanvas.clientHeight;
+      w = obsWrap ? obsWrap.clientWidth : heroCanvas.clientWidth;
+      h = obsWrap ? obsWrap.clientHeight : heroCanvas.clientHeight;
       heroCanvas.width = w * dpr;
       heroCanvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", resize);
-    resize();
+    window.addEventListener("resize", resizeHero);
+    resizeHero();
 
     const io = new IntersectionObserver((entries) => {
       visible = entries[0]?.isIntersecting ?? true;
     });
     io.observe(heroCanvas);
 
-    const renderHero = () => {
-      if (!visible) {
-        requestAnimationFrame(renderHero);
+    const drawObservatory = () => {
+      if (!visible && t > 0) {
+        if (!reducedMotion) requestAnimationFrame(drawObservatory);
         return;
       }
-      t += 0.75;
+
+      if (!reducedMotion) t += 0.025;
       ctx.clearRect(0, 0, w, h);
 
       const isPaper = root.getAttribute("data-theme") === "paper";
-      const baseAlpha = isPaper ? 0.22 : 0.42;
+      const gold = isPaper ? "140, 99, 50" : "201, 167, 116";
+      const emer = isPaper ? "4, 120, 87" : "16, 185, 129";
+      const subtleGrid = isPaper ? "rgba(22, 22, 20, 0.06)" : "rgba(255, 255, 255, 0.05)";
 
-      paths.forEach((p, idx) => {
+      // Background subtle polar/grid coordinates
+      ctx.strokeStyle = subtleGrid;
+      ctx.lineWidth = 1;
+      for (let gy = 1; gy < 5; gy++) {
+        const y = (h / 5) * gy;
         ctx.beginPath();
-        const baseColor = isPaper ? "rgba(4, 120, 87," : "rgba(212, 175, 55,";
-        ctx.strokeStyle = `${baseColor} ${baseAlpha * (1 - idx / 20)})`;
-        ctx.lineWidth = idx === 0 ? 1.8 : 1.0;
-
-        for (let x = 0; x < w; x += 6) {
-          const normX = x / w;
-          const latent = Math.sin(normX * 4 + t * p.speed + p.phase) * 32 * (1 - filterStrength * 0.4);
-          const noise = (Math.sin(x * 12.7 + t * 0.1) * Math.cos(x * 7.3)) * 18 * (1 - filterStrength);
-          const y = h * 0.52 + p.offset + latent + noise;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
         ctx.stroke();
-      });
+      }
+      for (let gx = 1; gx < 6; gx++) {
+        const x = (w / 6) * gx;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
 
-      requestAnimationFrame(renderHero);
+      const noiseAmp = (1 - filterStrength);
+
+      if (obsMode === "filtration") {
+        // 14 sample stochastic paths converging onto clean analytical harmonic mean
+        const numPaths = 14;
+        for (let idx = 0; idx < numPaths; idx++) {
+          ctx.beginPath();
+          const isMaster = idx === 0;
+          const alpha = isMaster ? 0.92 : 0.14 + (filterStrength * 0.12);
+          ctx.strokeStyle = isMaster
+            ? `rgba(${emer}, ${alpha})`
+            : `rgba(${gold}, ${alpha * (1 - idx / 18)})`;
+          ctx.lineWidth = isMaster ? 2.1 : 1.0;
+
+          const phaseOffset = idx * 0.55;
+          for (let x = 0; x <= w; x += 4) {
+            const u = x / w;
+            // Pure analytical harmonic curve
+            const signal = Math.sin(u * Math.PI * 2.5 - t) * (h * 0.18)
+                         + Math.cos(u * Math.PI * 1.2 + t * 0.6) * (h * 0.07);
+            // Random-like jump & Wiener turbulence stripped as filterStrength -> 1
+            const jit = (Math.sin(x * 0.17 + idx * 4.1 + t * 3.1) * 18
+                       + Math.cos(x * 0.09 - idx * 2.3 + t * 2.0) * 14) * noiseAmp;
+            const spread = ((idx - numPaths / 2) * 12) * noiseAmp;
+
+            // Cursor local lensing repulsion
+            let bend = 0;
+            if (pointerX > 0) {
+              const dx = x - pointerX;
+              const dy = (h * 0.52 + signal) - pointerY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 110) {
+                bend = Math.sin((1 - dist / 110) * Math.PI) * 24 * (dy > 0 ? 1 : -1);
+              }
+            }
+
+            const y = h * 0.52 + signal + jit + spread + bend + Math.sin(phaseOffset) * 4;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      } else if (obsMode === "eigen") {
+        // Orthogonal wave eigenmodes radiating from center axis
+        const modes = [1, 2, 3, 5, 8];
+        modes.forEach((m, idx) => {
+          ctx.beginPath();
+          ctx.strokeStyle = idx === 0
+            ? `rgba(${emer}, 0.9)`
+            : `rgba(${gold}, ${0.58 - idx * 0.1})`;
+          ctx.lineWidth = idx === 0 ? 2 : 1.15;
+
+          for (let x = 0; x <= w; x += 3) {
+            const u = x / w;
+            const env = Math.sin(u * Math.PI);
+            const pureWave = Math.sin(u * Math.PI * m + t * (1 + idx * 0.25)) * (h * 0.26 / (1 + idx * 0.45)) * env;
+            const noise = (Math.sin(x * 0.35 + t * 4 + m) * 16) * noiseAmp;
+            let cursorWarp = 0;
+            if (pointerX > 0) {
+              const dist = Math.abs(x - pointerX);
+              if (dist < 85) cursorWarp = Math.cos((dist / 85) * (Math.PI / 2)) * ((pointerY - h / 2) * 0.28);
+            }
+            const y = h * 0.5 + pureWave + noise + cursorWarp;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+      } else {
+        // Phase-Space Orbital Field
+        const rings = 9;
+        const cx = pointerX > 0 ? w * 0.5 + (pointerX - w * 0.5) * 0.18 : w * 0.5;
+        const cy = pointerY > 0 ? h * 0.52 + (pointerY - h * 0.52) * 0.18 : h * 0.52;
+        for (let rIdx = 1; rIdx <= rings; rIdx++) {
+          ctx.beginPath();
+          const radius = (Math.min(w, h) * 0.38) * (rIdx / rings);
+          ctx.strokeStyle = rIdx === 4 ? `rgba(${emer}, 0.85)` : `rgba(${gold}, ${0.45 - rIdx * 0.03})`;
+          ctx.lineWidth = rIdx === 4 ? 1.8 : 1.0;
+          for (let a = 0; a <= Math.PI * 2 + 0.08; a += 0.08) {
+            const jitter = Math.sin(a * 7 + t * 2.5 + rIdx) * 12 * noiseAmp;
+            const rx = cx + Math.cos(a + t * 0.35) * (radius + jitter) * 1.25;
+            const ry = cy + Math.sin(a + t * 0.35) * (radius + jitter) * 0.78;
+            if (a === 0) ctx.moveTo(rx, ry);
+            else ctx.lineTo(rx, ry);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+
+      if (!reducedMotion) requestAnimationFrame(drawObservatory);
     };
-    requestAnimationFrame(renderHero);
+
+    drawObservatory();
+    updateReadout();
   }
 
   // ---------------------------------------------------------
-  // 5. Interactive Recruiter Role-Lens Switcher
+  // 5. Perspective Role-Lens Switcher (Highlights Works + Bento)
   // ---------------------------------------------------------
   const lensButtons = document.querySelectorAll(".lens-pill");
   const lensCallout = document.getElementById("lens-callout-text");
   const workRows = document.querySelectorAll(".work-row");
+  const bentoCards = document.querySelectorAll(".bento-card");
 
   const roleProfiles = {
     all: {
-      callout: "Showing complete breadth across quantitative finance, generative AI systems, and production machine learning.",
+      title: "Full Spectrum:",
+      text: "Highlighting complete breadth across quantitative finance, generative AI evaluation, and production cloud ML.",
       highlightIdxs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     },
     quant: {
-      callout: "Combines formal MScFE mathematical rigor (WorldQuant MScFE 610/620) with verified Sobolev differential ML pricer (0.40 ms/128-batch) and audited point-in-time conformal risk engines tested on 890 NYSE sessions.",
-      highlightIdxs: [1, 2, 4, 6]
+      title: "Quant Researcher Lens:",
+      text: "MScFE mathematical rigor (WQU MScFE 610/620), 0.40 ms Sobolev Bates option pricer, and zero-leakage TRACE-Fin / Kronos conformal engines.",
+      highlightIdxs: [1, 2, 4, 6, 10]
     },
     genai: {
-      callout: "Empirical RAG architect who evaluates decoupled judge pipelines across 480 runs (72.2% HitRate@5, 100% trap defense), engineers production AWS EC2 circuit-breaker failovers, and designs multi-agent consensus workflows.",
+      title: "GenAI & LLM Engineer Lens:",
+      text: "480-run SEC 10-K Hybrid RAG evaluator (72.2% Hit@5, 100% trap defense), AWS EC2 HTTP 429 circuit-breaker failover, and Google ADK multi-agent orchestration.",
       highlightIdxs: [3, 5, 6, 8]
     },
     mlops: {
-      callout: "Kaggle Notebooks Master (Ranked #30 worldwide with 40 medals); enforces reproducible Linux CI/CD, serialized train-inference feature parity, Gunicorn/systemd daemonization, and distributed data pipelines.",
-      highlightIdxs: [1, 3, 5, 7, 9]
+      title: "ML & MLOps Engineer Lens:",
+      text: "Kaggle Notebooks Master (#30 Worldwide, 40 Medals); deterministic Ubuntu 24.04 GitHub Actions CI, Gunicorn/systemd EC2 daemons, and invariant MLflow serialization.",
+      highlightIdxs: [1, 2, 3, 5, 7, 9]
     }
   };
 
@@ -177,25 +312,25 @@
       if (lensCallout) {
         lensCallout.style.opacity = "0";
         setTimeout(() => {
-          lensCallout.textContent = profile.callout;
+          lensCallout.innerHTML = `<strong>${profile.title}</strong> ${profile.text}`;
           lensCallout.style.opacity = "1";
-        }, 150);
+        }, 120);
       }
 
-      // Highlight matching project rows
       workRows.forEach((row) => {
         const idx = Number(row.getAttribute("data-work-idx"));
-        if (profile.highlightIdxs.includes(idx)) {
-          row.classList.add("role-spotlight");
-        } else {
-          row.classList.remove("role-spotlight");
-        }
+        row.classList.toggle("role-spotlight", role !== "all" && profile.highlightIdxs.includes(idx));
+      });
+
+      bentoCards.forEach((card) => {
+        const roles = (card.getAttribute("data-role") || "").split(" ");
+        card.classList.toggle("role-spotlight", role !== "all" && roles.includes(role));
       });
     });
   });
 
   // ---------------------------------------------------------
-  // 6. Section 02: 3-Tab Interactive Quant & RAG Sandbox
+  // 6. Section 02: 3-Tab Quantitative & RAG Sandbox
   // ---------------------------------------------------------
   const labTabs = document.querySelectorAll(".lab-main-tabs .tab-pill");
   const labPanels = {
@@ -215,13 +350,7 @@
 
       const target = tab.getAttribute("data-tab");
       Object.keys(labPanels).forEach((k) => {
-        if (labPanels[k]) {
-          if (k === target) {
-            labPanels[k].hidden = false;
-          } else {
-            labPanels[k].hidden = true;
-          }
-        }
+        if (labPanels[k]) labPanels[k].hidden = k !== target;
       });
 
       if (target === "leakage") drawLeakageLab();
@@ -229,7 +358,7 @@
     });
   });
 
-  // --- TAB 1: LOOKAHEAD LEAKAGE VS CAUSAL SIMULATOR ---
+  // --- TAB 1: LOOKAHEAD LEAKAGE ---
   const leakCanvas = document.getElementById("leakage-canvas");
   const modeButtons = document.querySelectorAll(".segmented .seg-btn");
   const shockSelect = document.getElementById("shock-select");
@@ -242,7 +371,7 @@
   let cachedSimData = null;
 
   const pseudoRandom = (s) => {
-    let x = Math.sin(s++) * 10000;
+    let x = Math.sin(s) * 10000;
     return x - Math.floor(x);
   };
 
@@ -250,13 +379,8 @@
     const total = 100;
     const split = 60;
     let s = seed;
-    const truePrice = [];
-    const predCausal = [];
-    const predLeaked = [];
-    const upperCausal = [];
-    const lowerCausal = [];
-    const upperLeaked = [];
-    const lowerLeaked = [];
+    const truePrice = [], predCausal = [], predLeaked = [];
+    const upperCausal = [], lowerCausal = [], upperLeaked = [], lowerLeaked = [];
 
     let p = 100;
     for (let i = 0; i < total; i++) {
@@ -269,11 +393,11 @@
       const fCausal = p + (pseudoRandom(s++) - 0.5) * 1.2 * (isOOS ? 1.6 : 0.8);
       predCausal.push(fCausal);
 
-      const bandCausal = (isOOS ? 2.8 * shockMult : 1.8);
+      const bandCausal = isOOS ? 2.8 * shockMult : 1.8;
       upperCausal.push(fCausal + bandCausal);
       lowerCausal.push(fCausal - bandCausal);
 
-      const futureTrend = i < total - 1 ? (p + ret * 0.8) : p;
+      const futureTrend = i < total - 1 ? p + ret * 0.8 : p;
       const fLeaked = isOOS
         ? p + (futureTrend - p) * 0.95 + (pseudoRandom(s++) - 0.5) * 0.4
         : fCausal;
@@ -283,12 +407,11 @@
       upperLeaked.push(fLeaked + bandLeaked);
       lowerLeaked.push(fLeaked - bandLeaked);
     }
-
     return { total, split, truePrice, predCausal, predLeaked, upperCausal, lowerCausal, upperLeaked, lowerLeaked };
   };
 
-  const drawLeakageLab = (hoverIdx = -1) => {
-    if (!leakCanvas) return;
+  function drawLeakageLab(hoverIdx = -1) {
+    if (!leakCanvas || leakCanvas.offsetParent === null) return;
     const ctx = leakCanvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = leakCanvas.clientWidth;
@@ -299,13 +422,12 @@
 
     if (!cachedSimData) cachedSimData = generateData();
     const d = cachedSimData;
-
     const isLeaked = currentMode === "leaked";
     const pred = isLeaked ? d.predLeaked : d.predCausal;
     const upper = isLeaked ? d.upperLeaked : d.upperCausal;
     const lower = isLeaked ? d.lowerLeaked : d.lowerCausal;
 
-    const padLeft = 46, padRight = 20, padTop = 26, padBottom = 34;
+    const padLeft = 48, padRight = 22, padTop = 28, padBottom = 32;
     const plotW = w - padLeft - padRight;
     const plotH = h - padTop - padBottom;
 
@@ -319,16 +441,18 @@
     ctx.clearRect(0, 0, w, h);
 
     const isPaper = root.getAttribute("data-theme") === "paper";
-    const gridColor = isPaper ? "rgba(17, 18, 21, 0.08)" : "rgba(255, 255, 255, 0.07)";
-    const splitX = mapX(d.split);
+    const gridColor = isPaper ? "rgba(22, 22, 20, 0.08)" : "rgba(255, 255, 255, 0.065)";
+    const textColor = isPaper ? "#585b62" : "#9196a1";
+    const goldColor = isPaper ? "#8c6332" : "#c9a774";
+    const emerColor = isPaper ? "#047857" : "#10b981";
+    const dangerColor = isPaper ? "#b91c1c" : "#ef4444";
 
-    // Split Shading
-    ctx.fillStyle = isPaper ? "rgba(4, 120, 87, 0.035)" : "rgba(212, 175, 55, 0.035)";
+    const splitX = mapX(d.split);
+    ctx.fillStyle = isPaper ? "rgba(140, 99, 50, 0.035)" : "rgba(201, 167, 116, 0.035)";
     ctx.fillRect(padLeft, padTop, splitX - padLeft, plotH);
-    ctx.fillStyle = isPaper ? "rgba(185, 28, 28, 0.035)" : "rgba(239, 68, 68, 0.04)";
+    ctx.fillStyle = isPaper ? "rgba(185, 28, 28, 0.035)" : "rgba(239, 68, 68, 0.035)";
     ctx.fillRect(splitX, padTop, padLeft + plotW - splitX, plotH);
 
-    // Grid Lines
     ctx.strokeStyle = gridColor;
     ctx.lineWidth = 1;
     for (let gy = 0; gy <= 4; gy++) {
@@ -339,15 +463,14 @@
       ctx.stroke();
 
       const labelVal = (maxV - (gy / 4) * (maxV - minV)).toFixed(1);
-      ctx.fillStyle = isPaper ? "#535760" : "#8e94a0";
+      ctx.fillStyle = textColor;
       ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "right";
-      ctx.fillText(labelVal, padLeft - 6, y + 3);
+      ctx.fillText(labelVal, padLeft - 8, y + 3);
     }
 
-    // Cutoff Line
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = isPaper ? "#785527" : "#d4af37";
+    ctx.strokeStyle = goldColor;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(splitX, padTop);
@@ -355,23 +478,18 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = isPaper ? "#785527" : "#d4af37";
+    ctx.fillStyle = goldColor;
     ctx.font = "10px JetBrains Mono, monospace";
     ctx.textAlign = "center";
-    ctx.fillText("Cutoff t (Train/Test Partition)", splitX, padTop - 8);
+    ctx.fillText("Cutoff t (Train / Test Partition)", splitX, padTop - 9);
 
-    // 90% Conformal Band
     ctx.beginPath();
     for (let i = 0; i < d.total; i++) {
-      const x = mapX(i);
-      const y = mapY(upper[i]);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      const x = mapX(i), y = mapY(upper[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     for (let i = d.total - 1; i >= 0; i--) {
-      const x = mapX(i);
-      const y = mapY(lower[i]);
-      ctx.lineTo(x, y);
+      ctx.lineTo(mapX(i), mapY(lower[i]));
     }
     ctx.closePath();
     ctx.fillStyle = isLeaked
@@ -379,37 +497,28 @@
       : (isPaper ? "rgba(4, 120, 87, 0.12)" : "rgba(16, 185, 129, 0.14)");
     ctx.fill();
 
-    // True Price Line
     ctx.beginPath();
     for (let i = 0; i < d.total; i++) {
-      const x = mapX(i);
-      const y = mapY(d.truePrice[i]);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      const x = mapX(i), y = mapY(d.truePrice[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = isPaper ? "#111215" : "#f4f3ef";
+    ctx.strokeStyle = isPaper ? "#161614" : "#eeece6";
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    // Model Prediction Line
     ctx.beginPath();
     for (let i = 0; i < d.total; i++) {
-      const x = mapX(i);
-      const y = mapY(pred[i]);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      const x = mapX(i), y = mapY(pred[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = isLeaked
-      ? (isPaper ? "#b91c1c" : "#ef4444")
-      : (isPaper ? "#047857" : "#10b981");
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = isLeaked ? dangerColor : emerColor;
+    ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Crosshair Hover
     if (hoverIdx >= 0 && hoverIdx < d.total) {
       const hx = mapX(hoverIdx);
       ctx.setLineDash([2, 2]);
-      ctx.strokeStyle = isPaper ? "#111215" : "#f4f3ef";
+      ctx.strokeStyle = textColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(hx, padTop);
@@ -417,19 +526,17 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const py = mapY(d.truePrice[hoverIdx]);
-      ctx.fillStyle = isPaper ? "#111215" : "#f4f3ef";
+      ctx.fillStyle = isPaper ? "#161614" : "#ffffff";
       ctx.beginPath();
-      ctx.arc(hx, py, 4, 0, Math.PI * 2);
+      ctx.arc(hx, mapY(d.truePrice[hoverIdx]), 4, 0, Math.PI * 2);
       ctx.fill();
 
-      const fy = mapY(pred[hoverIdx]);
-      ctx.fillStyle = isLeaked ? "#ef4444" : "#10b981";
+      ctx.fillStyle = isLeaked ? dangerColor : emerColor;
       ctx.beginPath();
-      ctx.arc(hx, fy, 4, 0, Math.PI * 2);
+      ctx.arc(hx, mapY(pred[hoverIdx]), 4, 0, Math.PI * 2);
       ctx.fill();
     }
-  };
+  }
 
   const updateLeakageMetrics = () => {
     const isLeaked = currentMode === "leaked";
@@ -442,12 +549,12 @@
       if (mIn) mIn.textContent = "MAE 0.12 · Sharpe 3.82 (Overfitted)";
       if (mOos) mOos.textContent = "MAE 2.84 · Sharpe -0.68 (Collapses Live)";
       if (mCov) mCov.textContent = "41% inside band (Severe Leakage Failure)";
-      if (mVer) mVer.textContent = "Unbounded lookahead leakage; model fails in real trading.";
+      if (mVer) mVer.textContent = "Unbounded future peeking; live collapse.";
     } else {
       if (mIn) mIn.textContent = "MAE 0.62 · Sharpe 1.45 (Honest Fit)";
       if (mOos) mOos.textContent = "MAE 1.18 · Sharpe 1.24 (Stable Positive)";
-      if (mCov) mCov.textContent = "91% inside band (Calibrated α = 0.10)";
-      if (mVer) mVer.textContent = "Causal filtration Ft preserved; band widens with shock.";
+      if (mCov) mCov.textContent = "91% inside band (α = 0.10)";
+      if (mVer) mVer.textContent = "Causal filtration preserved; band adapts cleanly.";
     }
   };
 
@@ -477,33 +584,30 @@
     if (!cachedSimData) return;
     const rect = leakCanvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    const padLeft = 46, padRight = 20;
+    const padLeft = 48, padRight = 22;
     const plotW = leakCanvas.clientWidth - padLeft - padRight;
     const relX = Math.max(0, Math.min(x - padLeft, plotW));
     const idx = Math.round((relX / plotW) * (cachedSimData.total - 1));
 
     drawLeakageLab(idx);
 
-    if (hoverInfo && cachedSimData) {
+    if (hoverInfo) {
       const isOOS = idx >= cachedSimData.split;
       const isLeaked = currentMode === "leaked";
       const predVal = isLeaked ? cachedSimData.predLeaked[idx] : cachedSimData.predCausal[idx];
       const realVal = cachedSimData.truePrice[idx];
       const lowVal = isLeaked ? cachedSimData.lowerLeaked[idx] : cachedSimData.lowerCausal[idx];
       const upVal = isLeaked ? cachedSimData.upperLeaked[idx] : cachedSimData.upperCausal[idx];
-
-      hoverInfo.textContent = `Day t=${idx} (${isOOS ? "OOS Test" : "In-Sample Train"}) | Realized: ${realVal.toFixed(2)} | Forecast: ${predVal.toFixed(2)} | 90% Band: [${lowVal.toFixed(2)}, ${upVal.toFixed(2)}]`;
+      hoverInfo.innerHTML = `<span>Day t=${idx} (${isOOS ? "OOS Test" : "In-Sample"}) · Realized: ${realVal.toFixed(2)} · Forecast: ${predVal.toFixed(2)} · 90% Band: [${lowVal.toFixed(2)}, ${upVal.toFixed(2)}]</span>`;
     }
   });
 
   leakCanvas?.addEventListener("mouseleave", () => {
     drawLeakageLab(-1);
-    if (hoverInfo) {
-      hoverInfo.textContent = "Hover over canvas to inspect step-by-step point-in-time metrics";
-    }
+    if (hoverInfo) hoverInfo.innerHTML = "<span>Hover over plot to inspect step-by-step conformal interval and error</span>";
   });
 
-  // --- TAB 2: BATES SVJD VOLATILITY SMILE SIMULATOR ---
+  // --- TAB 2: BATES SVJD VOLATILITY SMILE ---
   const smileCanvas = document.getElementById("smile-canvas");
   const sLambda = document.getElementById("slider-jump-lambda");
   const sMu = document.getElementById("slider-jump-mu");
@@ -514,9 +618,7 @@
   const resetSmileBtn = document.getElementById("reset-smile-params");
   const smileHover = document.getElementById("smile-hover-info");
 
-  let jumpLambda = 1.2;
-  let jumpMu = -0.08;
-  let volVol = 0.40;
+  let jumpLambda = 1.2, jumpMu = -0.08, volVol = 0.40;
 
   const updateSmileSliders = () => {
     if (sLambda) jumpLambda = parseFloat(sLambda.value);
@@ -541,24 +643,20 @@
   });
 
   const computeSmile = () => {
-    const points = [];
-    const bsPoints = [];
-    const baseVol = 0.20;
-
+    const points = [], bsPoints = [], baseVol = 0.20;
     for (let k = 80; k <= 120; k += 1) {
-      const moneyness = k / 100;
-      const logM = Math.log(moneyness);
-      const skew = -0.08 * (moneyness - 1.0) * (1 + volVol * 1.5);
+      const m = k / 100;
+      const logM = Math.log(m);
+      const skew = -0.08 * (m - 1.0) * (1 + volVol * 1.5);
       const jumpEffect = jumpLambda * (0.015 + 0.05 * Math.pow(logM - jumpMu, 2));
-      const batesIV = baseVol + skew + jumpEffect;
-      points.push({ m: moneyness, iv: batesIV });
-      bsPoints.push({ m: moneyness, iv: baseVol });
+      points.push({ m, iv: baseVol + skew + jumpEffect });
+      bsPoints.push({ m, iv: baseVol });
     }
     return { points, bsPoints };
   };
 
-  const drawSmileLab = (hoverM = -1) => {
-    if (!smileCanvas) return;
+  function drawSmileLab(hoverM = -1) {
+    if (!smileCanvas || smileCanvas.offsetParent === null) return;
     const ctx = smileCanvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = smileCanvas.clientWidth;
@@ -568,12 +666,10 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const { points, bsPoints } = computeSmile();
-    const padLeft = 48, padRight = 20, padTop = 24, padBottom = 34;
+    const padLeft = 48, padRight = 22, padTop = 24, padBottom = 34;
     const plotW = w - padLeft - padRight;
     const plotH = h - padTop - padBottom;
-
-    const minM = 0.80, maxM = 1.20;
-    const minIV = 0.14, maxIV = 0.38;
+    const minM = 0.80, maxM = 1.20, minIV = 0.14, maxIV = 0.38;
 
     const mapX = (m) => padLeft + ((m - minM) / (maxM - minM)) * plotW;
     const mapY = (iv) => padTop + plotH - ((iv - minIV) / (maxIV - minIV)) * plotH;
@@ -581,9 +677,11 @@
     ctx.clearRect(0, 0, w, h);
 
     const isPaper = root.getAttribute("data-theme") === "paper";
-    const gridColor = isPaper ? "rgba(17, 18, 21, 0.08)" : "rgba(255, 255, 255, 0.07)";
+    const gridColor = isPaper ? "rgba(22, 22, 20, 0.08)" : "rgba(255, 255, 255, 0.065)";
+    const textColor = isPaper ? "#585b62" : "#9196a1";
+    const goldColor = isPaper ? "#8c6332" : "#c9a774";
+    const emerColor = isPaper ? "#047857" : "#10b981";
 
-    // Grid lines
     ctx.strokeStyle = gridColor;
     ctx.lineWidth = 1;
     for (let g = 0; g <= 4; g++) {
@@ -593,14 +691,12 @@
       ctx.lineTo(padLeft + plotW, y);
       ctx.stroke();
 
-      const ivLabel = ((maxIV - (g / 4) * (maxIV - minIV)) * 100).toFixed(0) + "%";
-      ctx.fillStyle = isPaper ? "#535760" : "#8e94a0";
+      ctx.fillStyle = textColor;
       ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "right";
-      ctx.fillText(ivLabel, padLeft - 6, y + 3);
+      ctx.fillText(((maxIV - (g / 4) * (maxIV - minIV)) * 100).toFixed(0) + "%", padLeft - 8, y + 3);
     }
 
-    // Moneyness markers
     [0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15].forEach((m) => {
       const x = mapX(m);
       ctx.beginPath();
@@ -608,92 +704,80 @@
       ctx.lineTo(x, padTop + plotH);
       ctx.stroke();
 
-      ctx.fillStyle = isPaper ? "#535760" : "#8e94a0";
+      ctx.fillStyle = textColor;
       ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "center";
       ctx.fillText(m.toFixed(2), x, padTop + plotH + 16);
     });
 
-    // ATM Reference Line (K/S = 1.0)
     const atmX = mapX(1.0);
     ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = isPaper ? "#785527" : "#d4af37";
+    ctx.strokeStyle = goldColor;
     ctx.beginPath();
     ctx.moveTo(atmX, padTop);
     ctx.lineTo(atmX, padTop + plotH);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Black-Scholes Flat Baseline
     ctx.beginPath();
-    for (let i = 0; i < bsPoints.length; i++) {
-      const x = mapX(bsPoints[i].m);
-      const y = mapY(bsPoints[i].iv);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = isPaper ? "rgba(17,18,21,0.3)" : "rgba(255,255,255,0.25)";
+    bsPoints.forEach((pt, i) => {
+      const x = mapX(pt.m), y = mapY(pt.iv);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = isPaper ? "rgba(22,22,20,0.3)" : "rgba(255,255,255,0.25)";
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 1.4;
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Bates SVJD Skew Curve
     ctx.beginPath();
-    for (let i = 0; i < points.length; i++) {
-      const x = mapX(points[i].m);
-      const y = mapY(points[i].iv);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = isPaper ? "#047857" : "#10b981";
+    points.forEach((pt, i) => {
+      const x = mapX(pt.m), y = mapY(pt.iv);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = emerColor;
     ctx.lineWidth = 2.2;
     ctx.stroke();
 
-    // Hover Crosshair
     if (hoverM >= 0.80 && hoverM <= 1.20) {
       const hx = mapX(hoverM);
       const curPt = points.find((p) => Math.abs(p.m - hoverM) < 0.006) || points[0];
       const hy = mapY(curPt.iv);
 
       ctx.setLineDash([2, 2]);
-      ctx.strokeStyle = isPaper ? "#111215" : "#f4f3ef";
+      ctx.strokeStyle = textColor;
       ctx.beginPath();
       ctx.moveTo(hx, padTop);
       ctx.lineTo(hx, padTop + plotH);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = isPaper ? "#047857" : "#10b981";
+      ctx.fillStyle = emerColor;
       ctx.beginPath();
       ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
       ctx.fill();
     }
-  };
+  }
 
   smileCanvas?.addEventListener("mousemove", (e) => {
     const rect = smileCanvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    const padLeft = 48, padRight = 20;
+    const padLeft = 48, padRight = 22;
     const plotW = smileCanvas.clientWidth - padLeft - padRight;
-    const relX = Math.max(0, Math.min(x - padLeft, plotW));
-    const m = 0.80 + (relX / plotW) * 0.40;
-
+    const m = 0.80 + (Math.max(0, Math.min(x - padLeft, plotW)) / plotW) * 0.40;
     drawSmileLab(m);
 
     if (smileHover) {
       const { points } = computeSmile();
       const pt = points.find((p) => Math.abs(p.m - m) < 0.006) || points[0];
       const delta = (0.50 + (pt.m - 1.0) * 1.2).toFixed(3);
-      smileHover.textContent = `Moneyness K/S: ${pt.m.toFixed(2)} | Bates Implied Vol: ${(pt.iv * 100).toFixed(1)}% | Sobolev Delta: ${delta} | CPU Batch: 0.40 ms`;
+      smileHover.innerHTML = `<span>Moneyness K/S: ${pt.m.toFixed(2)} · Bates Implied Vol: ${(pt.iv * 100).toFixed(1)}% · Sobolev Delta: ${delta} · CPU Batch: 0.40 ms</span>`;
     }
   });
 
   smileCanvas?.addEventListener("mouseleave", () => {
     drawSmileLab(-1);
-    if (smileHover) {
-      smileHover.textContent = "Hover over canvas to inspect implied volatility smile across strike moneyness";
-    }
+    if (smileHover) smileHover.innerHTML = "<span>Hover over curve to inspect implied volatility, Sobolev Delta sensitivity, and strike moneyness</span>";
   });
 
   // --- TAB 3: SEC 10-K RAG SIMULATOR ---
@@ -716,12 +800,12 @@
     rpo: {
       faiss: { score: "Hit@5: 40.0% · MRR: 0.19", desc: "Conflates NVIDIA's multi-year cloud contract commitments with general supply purchase obligations." },
       bm25: { score: "Hit@5: 50.0% · MRR: 0.26", desc: "Locates keyword 'RPO' but misses footnote breakdowns detailing the 12-month expected recognition schedule." },
-      hybrid: { score: "Hit@5: 72.2% · Faithfulness: 4.25/5.0", desc: "Successfully isolates NVDA FY2025 Revenue Note: exactly extracts $3.2B due in next 12 months with verified inline citation." }
+      hybrid: { score: "Hit@5: 72.2% · Faithfulness: 4.25/5.0", desc: "Successfully isolates NVDA FY2025 Revenue Note: accurately extracts expected recognition breakdown with verified inline citation." }
     },
     trap: {
-      faiss: { score: "0.0% Trap Defense (Hallucinates)", desc: "Hallucinates speculative FY2028 revenue projections by combining historical CAGRs into authoritative but fabricated claims." },
-      bm25: { score: "0.0% Trap Defense (No Abstention)", desc: "Returns partial matches on future forward-looking disclaimers; ungrounded generator invents plausible figures." },
-      hybrid: { score: "100.0% Abstention Accuracy", desc: "Independent judge verifies that 10-K filings only report through FY2025; system abstains cleanly with zero hallucination." }
+      faiss: { score: "0.0% Trap Defense (Hallucinates)", desc: "Hallucinates speculative FY2028 revenue projections by extrapolating historical growth rates into ungrounded claims." },
+      bm25: { score: "0.0% Trap Defense (No Abstention)", desc: "Returns partial matches on forward-looking disclaimers; ungrounded generator fabricates plausible figures." },
+      hybrid: { score: "100.0% Abstention Accuracy", desc: "Independent judge verifies 10-K filings only report through FY2025; pipeline abstains cleanly with zero hallucination." }
     }
   };
 
@@ -741,15 +825,12 @@
     });
   });
 
-  // Initial render of default tab
   drawLeakageLab();
 
   // ---------------------------------------------------------
-  // 7. Section 03: 01-10 Works Ledger & Category Filters
+  // 7. Works Ledger Filters & Accordions
   // ---------------------------------------------------------
   const filterButtons = document.querySelectorAll(".filter-pill");
-  const projectRows = document.querySelectorAll(".work-row");
-
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => {
@@ -760,31 +841,47 @@
       btn.setAttribute("aria-pressed", "true");
 
       const filter = btn.getAttribute("data-filter") || "all";
-      projectRows.forEach((row) => {
+      workRows.forEach((row) => {
         const cat = row.getAttribute("data-cat") || "";
-        if (filter === "all" || cat.includes(filter)) {
-          row.style.display = "";
-        } else {
-          row.style.display = "none";
-        }
+        row.style.display = (filter === "all" || cat.includes(filter)) ? "" : "none";
       });
     });
   });
 
-  // Work Row Accordion expansion
-  projectRows.forEach((row) => {
+  workRows.forEach((row) => {
     const summary = row.querySelector(".work-row-summary");
     summary?.addEventListener("click", () => {
       const isOpen = row.classList.contains("is-open");
-      projectRows.forEach((r) => r.classList.remove("is-open"));
-      if (!isOpen) {
-        row.classList.add("is-open");
+      workRows.forEach((r) => r.classList.remove("is-open"));
+      if (!isOpen) row.classList.add("is-open");
+    });
+  });
+
+  // ---------------------------------------------------------
+  // 8. Philosophical Monograph Notes Accordion
+  // ---------------------------------------------------------
+  document.querySelectorAll(".note-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const card = trigger.closest(".note-card");
+      const wasOpen = card.classList.contains("is-open");
+      document.querySelectorAll(".note-card").forEach((c) => {
+        c.classList.remove("is-open");
+        c.querySelector(".note-trigger")?.setAttribute("aria-expanded", "false");
+        const icon = c.querySelector(".note-icon");
+        if (icon) icon.textContent = "+";
+      });
+
+      if (!wasOpen) {
+        card.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        const icon = card.querySelector(".note-icon");
+        if (icon) icon.textContent = "−";
       }
     });
   });
 
   // ---------------------------------------------------------
-  // 8. In-Page Interactive Resume Modal
+  // 9. Interactive Resume Modal & Plain Text ATS Copy
   // ---------------------------------------------------------
   const resumeModal = document.getElementById("resume-modal");
   const openResumeButtons = document.querySelectorAll(".btn-open-resume");
@@ -808,10 +905,9 @@
     if (e.target === resumeModal) closeResume();
   });
 
-  // Copy Plain-Text ATS Resume
   copyPlainResumeBtn?.addEventListener("click", async () => {
     const plainResume = `AMAN ATAR
-Maharashtra, India (Open to Pune, Bengaluru, Mumbai, Hyderabad & Remote)
+Maharashtra, India (Open to Pune, Bengaluru, Mumbai, Hyderabad & Remote) | +91-7620277984
 Email: ataraman9@gmail.com | Portfolio: https://amanatar.github.io
 GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (Kaggle Notebooks Master)
 LinkedIn: https://www.linkedin.com/in/aman-atar
@@ -827,23 +923,23 @@ TECHNICAL SKILLS:
 PROFESSIONAL EXPERIENCE:
 1. Innomatics Research Labs — Data Science with GenAI Intern (Nov 2025 – Mar 2026, Remote)
    - Deployed FinWiser on AWS EC2 (Ubuntu, Gunicorn, systemd) with live circuit-breaker failover intercepting Gemini API HTTP 429 drops to NVIDIA NIM with zero session loss.
-   - Built an enterprise semantic Q&A pipeline using Amazon Bedrock Knowledge Bases with automated document chunking.
+   - Built enterprise semantic Q&A pipeline using Amazon Bedrock Knowledge Bases with automated document chunking.
    - Benchmarked 5 sentiment models in MLflow on Flipkart review data (macro F1 82.12%), serving winning model via Flask on EC2.
 
 2. TheSmartBridge — Machine Learning Engineer Intern (Nov 2025 – Jan 2026, Remote)
-   - Built end-to-end 4-stage clinical hypertension risk stratification system (Normal, Stage-1, Stage-2, Crisis) served via Flask (github.com/Amanatar/hypertension-risk-assessment).
-   - Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact, verified via automated pytest suites in GitHub Actions CI.
+   - Built 4-stage clinical hypertension risk stratification system (Normal, Stage-1, Stage-2, Crisis) served via Flask (github.com/Amanatar/hypertension-risk-assessment).
+   - Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact, verified via pytest suites in GitHub Actions CI.
 
 3. Edunet Foundation (AICTE × IBM SkillsBuild) — AI & Cloud Technology Intern (Sep 2025 – Oct 2025, Remote)
-   - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline fallbacks (github.com/Amanatar/student-mental-health-companion).
+   - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline crisis fallbacks.
 
 SELECTED EMPIRICAL SYSTEMS & RESEARCH (10/10 UBUNTU 24.04 CI VERIFIED):
 - FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #42760579773)
-  Evaluated 4 retrieval tiers across 480 live runs over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks with decoupled generator and judge. Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense and 89.2% citation validity.
+  Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense and 89.2% citation validity.
 - Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (github.com/Amanatar/neural-bates-dml · CI #41193397993)
-  Twin-network PyTorch surrogate for 10-parameter Bates SVJD model trained on Carr-Madan FFT prices and Greeks, evaluating a 128-option batch in 0.40 ms on CPU with zero NaN instability.
+  Twin-network PyTorch surrogate for 10-parameter Bates SVJD model trained on Carr-Madan FFT prices and Greeks, evaluating a 128-option batch in 0.40 ms on CPU.
 - Kronos v1.0.0 & TRACE-Fin: Point-in-Time Conformal Econometrics (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #41193425227)
-  Audited asymmetric tail sizing across 4,450 out-of-sample asset-days (890 NYSE sessions, 2023–2026); Bowley skewness reduces max drawdown by 30% with deterministic replication (< 3.33e-16) in 0.47s.
+  Audited asymmetric tail sizing across 4,450 OOS asset-days (890 NYSE sessions); Bowley skewness reduces max drawdown by 30% in 0.47s.
 - Competitive ML Systems: LLM Behavioral Forensics & Gold Kernels (kaggle.com/amanatar)
   Reached 0.684 Public LB (Rank 353 / 5,728, Top 6%) in Name That LLM; 4 Gold notebooks led by ans-verifys (749+ upvotes).
 
@@ -854,32 +950,73 @@ EDUCATION:
 
 HONORS & CERTIFICATIONS:
 - Kaggle Notebooks Master: Global Rank #30 / 58,650+ (Top 0.05%, 40 Medals, 2,800+ upvotes).
-- WorldQuant BRAIN Challenge: Gold Level (Alpha Research).
+- WorldQuant BRAIN Challenge: Gold Level (Systematic Equity Alpha Research).
 - DataTalks.Club Data Engineering Zoomcamp (2026 Cohort).`;
 
     try {
       await navigator.clipboard.writeText(plainResume);
       copyPlainResumeBtn.textContent = "Copied ✓";
       setTimeout(() => {
-        copyPlainResumeBtn.textContent = "Copy Plain-Text ATS Resume 📋";
+        copyPlainResumeBtn.textContent = "Copy Plain-Text ATS Resume";
       }, 2000);
     } catch {
-      alert("Resume text copied to clipboard!");
+      alert("Resume copied.");
     }
   });
 
   // ---------------------------------------------------------
-  // 9. Command Palette Modal (Press / or Jump)
+  // 10. Command Palette with Real-Time Filter & Keyboard Navigation
   // ---------------------------------------------------------
   const cmdModal = document.getElementById("cmd-modal");
   const cmdBtn = document.getElementById("cmd-btn");
   const cmdClose = document.getElementById("cmd-close");
   const cmdInput = document.getElementById("cmd-input");
   const cmdList = document.getElementById("cmd-list");
+  let selectedIdx = 0;
+
+  const getVisibleItems = () => Array.from(cmdList?.querySelectorAll("li:not([hidden])") || []);
+
+  const highlightSelection = () => {
+    const items = getVisibleItems();
+    items.forEach((li, i) => li.classList.toggle("selected", i === selectedIdx));
+  };
+
+  const executeCmdItem = (li) => {
+    if (!li) return;
+    const action = li.getAttribute("data-action");
+    if (action === "jump") {
+      const target = li.getAttribute("data-target");
+      closeCmd();
+      if (target) document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    } else if (action === "theme") {
+      applyTheme(root.getAttribute("data-theme") === "obsidian" ? "paper" : "obsidian");
+      closeCmd();
+    } else if (action === "resume") {
+      closeCmd();
+      if (resumeModal) {
+        resumeModal.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+    } else if (action === "email") {
+      navigator.clipboard?.writeText("ataraman9@gmail.com");
+      closeCmd();
+    } else if (action === "url") {
+      const url = li.getAttribute("data-url");
+      if (url) window.open(url, "_blank", "noopener");
+      closeCmd();
+    }
+  };
 
   const openCmd = () => {
-    if (cmdModal) cmdModal.hidden = false;
-    cmdInput?.focus();
+    if (!cmdModal) return;
+    cmdModal.hidden = false;
+    if (cmdInput) {
+      cmdInput.value = "";
+      cmdList?.querySelectorAll("li").forEach((li) => (li.hidden = false));
+      selectedIdx = 0;
+      highlightSelection();
+      cmdInput.focus();
+    }
     document.body.style.overflow = "hidden";
   };
 
@@ -888,10 +1025,41 @@ HONORS & CERTIFICATIONS:
     document.body.style.overflow = "";
   };
 
+  cmdInput?.addEventListener("input", () => {
+    const q = cmdInput.value.toLowerCase().trim();
+    cmdList?.querySelectorAll("li").forEach((li) => {
+      li.hidden = q.length > 0 && !li.textContent.toLowerCase().includes(q);
+    });
+    selectedIdx = 0;
+    highlightSelection();
+  });
+
+  cmdInput?.addEventListener("keydown", (e) => {
+    const items = getVisibleItems();
+    if (!items.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      selectedIdx = (selectedIdx + 1) % items.length;
+      highlightSelection();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      selectedIdx = (selectedIdx - 1 + items.length) % items.length;
+      highlightSelection();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      executeCmdItem(items[selectedIdx]);
+    }
+  });
+
   cmdBtn?.addEventListener("click", openCmd);
   cmdClose?.addEventListener("click", closeCmd);
   cmdModal?.addEventListener("click", (e) => {
     if (e.target === cmdModal) closeCmd();
+  });
+
+  cmdList?.addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if (li) executeCmdItem(li);
   });
 
   window.addEventListener("keydown", (e) => {
@@ -905,40 +1073,13 @@ HONORS & CERTIFICATIONS:
     }
   });
 
-  cmdList?.addEventListener("click", (e) => {
-    const li = e.target.closest("li");
-    if (!li) return;
-    const action = li.getAttribute("data-action");
-    if (action === "jump") {
-      const target = li.getAttribute("data-target");
-      closeCmd();
-      if (target) document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-    } else if (action === "theme") {
-      const next = root.getAttribute("data-theme") === "obsidian" ? "paper" : "obsidian";
-      applyTheme(next);
-      closeCmd();
-    } else if (action === "resume") {
-      closeCmd();
-      if (resumeModal) resumeModal.hidden = false;
-    } else if (action === "email") {
-      navigator.clipboard.writeText("ataraman9@gmail.com");
-      alert("Email copied: ataraman9@gmail.com");
-      closeCmd();
-    } else if (action === "url") {
-      const url = li.getAttribute("data-url");
-      if (url) window.open(url, "_blank", "noopener");
-      closeCmd();
-    }
-  });
-
   // ---------------------------------------------------------
-  // 10. Direct Email Copy Feedback
+  // 11. Direct Email Copy Feedback
   // ---------------------------------------------------------
-  const emailButtons = document.querySelectorAll(".email-btn, #copy-email");
-  emailButtons.forEach((btn) => {
+  document.querySelectorAll(".email-btn[data-email]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const email = btn.getAttribute("data-email") || "ataraman9@gmail.com";
-      const statusSpan = btn.querySelector(".copy-badge, .copy-tag, #copy-status");
+      const statusSpan = btn.querySelector(".copy-badge");
       try {
         await navigator.clipboard.writeText(email);
         if (statusSpan) statusSpan.textContent = "Copied ✓";
@@ -947,30 +1088,6 @@ HONORS & CERTIFICATIONS:
         }, 2000);
       } catch {
         alert(`Email: ${email}`);
-      }
-    });
-  });
-
-  // ---------------------------------------------------------
-  // 11. Philosophical Notes Accordion
-  // ---------------------------------------------------------
-  const noteTriggers = document.querySelectorAll(".note-trigger");
-  noteTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const card = trigger.closest(".note-card");
-      const wasOpen = card.classList.contains("is-open");
-      document.querySelectorAll(".note-card").forEach((c) => {
-        c.classList.remove("is-open");
-        c.querySelector(".note-trigger")?.setAttribute("aria-expanded", "false");
-        const icon = c.querySelector(".note-icon");
-        if (icon) icon.textContent = "+";
-      });
-
-      if (!wasOpen) {
-        card.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-        const icon = card.querySelector(".note-icon");
-        if (icon) icon.textContent = "−";
       }
     });
   });
