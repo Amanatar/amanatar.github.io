@@ -938,7 +938,7 @@ SELECTED EMPIRICAL SYSTEMS & RESEARCH (11/11 PUBLIC REPOS CI VERIFIED):
   Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense, 89.2% citation validity, and deterministic numeric_verifier.py guard.
 - Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (github.com/Amanatar/neural-bates-dml · CI #48346176201)
   Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices & Greeks (-36.0% Delta RMSE, 1.544 ms CPU batch, 6.07 s SPY calibration, 5.7x Hybrid Crash Calibrator).
-- TRACE-Fin (CI #48347755329) & Kronos v1.0.0 (github.com/Amanatar/kronos-uncertainty-audit · CI #48344831110): Conformal Econometrics
+- TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #48347755329) & Kronos v1.0.0 (Private Pre-Publication Research · v2.0 Scaling in Progress): Conformal Econometrics
   1.189 Net Sharpe vs 1.110 Trend-Only & 0.963 B&H (1,772 OOS days, 0 leaks); standalone Kronos cuts Max DD 30% (-0.14% vs -0.20%) across 4,450 asset-days in 0.53 s.
 - Competitive ML Systems: LLM Behavioral Forensics & Gold Kernels (kaggle.com/amanatar)
   Reached 0.684 Public LB (Rank 353 / 5,728, Top 6%) in Name That LLM; 4 Gold notebooks led by ans-verifys (749+ upvotes).
