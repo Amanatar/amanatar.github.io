@@ -287,7 +287,7 @@
     },
     quant: {
       title: "Quant Researcher Lens:",
-      text: "MScFE mathematical rigor (WQU MScFE 610/620), 0.40 ms Sobolev Bates option pricer, and zero-leakage TRACE-Fin / Kronos conformal engines.",
+      text: "MScFE mathematical rigor (WQU MScFE 610/620), 1.544 ms Sobolev Bates pricer (5.7× Hybrid FFT), and zero-leakage TRACE-Fin / standalone Kronos conformal engines.",
       highlightIdxs: [1, 2, 4, 6, 10]
     },
     genai: {
@@ -771,7 +771,7 @@
       const { points } = computeSmile();
       const pt = points.find((p) => Math.abs(p.m - m) < 0.006) || points[0];
       const delta = (0.50 + (pt.m - 1.0) * 1.2).toFixed(3);
-      smileHover.innerHTML = `<span>Moneyness K/S: ${pt.m.toFixed(2)} · Bates Implied Vol: ${(pt.iv * 100).toFixed(1)}% · Sobolev Delta: ${delta} · CPU Batch: 0.40 ms</span>`;
+      smileHover.innerHTML = `<span>Moneyness K/S: ${pt.m.toFixed(2)} · Bates Implied Vol: ${(pt.iv * 100).toFixed(1)}% · Sobolev Delta: ${delta} · CPU Batch: 1.544 ms</span>`;
     }
   });
 
@@ -913,7 +913,7 @@ GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (K
 LinkedIn: https://www.linkedin.com/in/aman-atar
 
 SUMMARY:
-Machine Learning & Quantitative Systems Engineer and Kaggle Notebooks Master pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 0.40 ms PyTorch Differential ML option pricers verified on Ubuntu 24.04 CI.
+Machine Learning & Quantitative Systems Engineer and Kaggle Notebooks Master pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
 
 TECHNICAL SKILLS:
 - Machine Learning & Quant: Python, PyTorch, scikit-learn, LightGBM, XGBoost, CatBoost, LinearSVC, Differential ML (Sobolev Loss), Conformal Prediction (CQR), Carr-Madan FFT, Bates SVJD, HMM Regime Detection, Soft-Sinkhorn Optimal Transport
@@ -933,13 +933,13 @@ PROFESSIONAL EXPERIENCE:
 3. Edunet Foundation (AICTE × IBM SkillsBuild) — AI & Cloud Technology Intern (Sep 2025 – Oct 2025, Remote)
    - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline crisis fallbacks.
 
-SELECTED EMPIRICAL SYSTEMS & RESEARCH (10/10 UBUNTU 24.04 CI VERIFIED):
-- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #42760579773)
-  Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense and 89.2% citation validity.
-- Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (github.com/Amanatar/neural-bates-dml · CI #41193397993)
-  Twin-network PyTorch surrogate for 10-parameter Bates SVJD model trained on Carr-Madan FFT prices and Greeks, evaluating a 128-option batch in 0.40 ms on CPU.
-- Kronos v1.0.0 & TRACE-Fin: Point-in-Time Conformal Econometrics (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #41193425227)
-  Audited asymmetric tail sizing across 4,450 OOS asset-days (890 NYSE sessions); Bowley skewness reduces max drawdown by 30% in 0.47s.
+SELECTED EMPIRICAL SYSTEMS & RESEARCH (11/11 PUBLIC REPOS CI VERIFIED):
+- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #48474889931)
+  Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense, 89.2% citation validity, and deterministic numeric_verifier.py guard.
+- Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (github.com/Amanatar/neural-bates-dml · CI #48346176201)
+  Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices & Greeks (-36.0% Delta RMSE, 1.544 ms CPU batch, 6.07 s SPY calibration, 5.7x Hybrid Crash Calibrator).
+- TRACE-Fin (CI #48347755329) & Kronos v1.0.0 (github.com/Amanatar/kronos-uncertainty-audit · CI #48344831110): Conformal Econometrics
+  1.189 Net Sharpe vs 1.110 Trend-Only & 0.963 B&H (1,772 OOS days, 0 leaks); standalone Kronos cuts Max DD 30% (-0.14% vs -0.20%) across 4,450 asset-days in 0.53 s.
 - Competitive ML Systems: LLM Behavioral Forensics & Gold Kernels (kaggle.com/amanatar)
   Reached 0.684 Public LB (Rank 353 / 5,728, Top 6%) in Name That LLM; 4 Gold notebooks led by ans-verifys (749+ upvotes).
 

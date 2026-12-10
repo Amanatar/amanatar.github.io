@@ -142,7 +142,7 @@
 
   <h2>Summary</h2>
   <p>
-    Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping AWS EC2 LLM failover APIs, 480-run SEC 10-K Hybrid RAG benchmarks, and 0.40 ms PyTorch Differential ML option pricers verified on Ubuntu 24.04 CI.
+    Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping AWS EC2 LLM failover APIs, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
   </p>
 
   <h2>Technical Skills</h2>
@@ -193,33 +193,31 @@
     <li>Built <strong>Student Mental Health Companion</strong> (featured AICTE &times; IBM capstone), pairing the <strong>Gemini API</strong> with real-time <strong>VADER</strong> compound sentiment routing and deterministic offline crisis-helpline fallbacks (<span class="mono">github.com/Amanatar/student-mental-health-companion</span>).</li>
   </ul>
 
-  <h2>Selected Empirical Systems &amp; Research (10/10 Ubuntu 24.04 CI Verified)</h2>
+  <h2>Selected Empirical Systems &amp; Research (11/11 Public Repos CI Verified)</h2>
 
   <div class="entry-head">
-    <span><strong>FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark</strong> | <em>FAISS, BM25, Cross-Encoder</em></span>
+    <span><strong>FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark</strong> | <em>FAISS, BM25, Cross-Encoder, Verifier</em></span>
     <span class="mono">github.com/Amanatar/FinFaithful-RAG</span>
   </div>
   <ul>
-    <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong> Form 10-K filings) using a decoupled generator (<span class="mono">qwen3.8-27b</span>) and independent judge (<span class="mono">gpt-oss-20b</span>) (CI #42760579773).</li>
-    <li>Engineered Markdown table-header replication, per-ticker quota routing, and <strong>Hybrid RRF (BM25 + FAISS) + Cross-Encoder reranking</strong>, lifting <strong>HitRate@5 from 44.4% (FAISS) and 54.4% (BM25) to 72.2%</strong> and doubling cross-company recall (<strong>33.3% &rarr; 66.7%</strong>).</li>
-    <li>Raised grounded answer faithfulness from <strong>2.66/5.0</strong> (ungrounded baseline, 0.0% fact coverage) to <strong>4.12/5.0</strong> (<strong>89.2%</strong> inline citation validity) and achieved <strong>100.0% abstention accuracy</strong> across 30 adversarial hallucination traps.</li>
+    <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong> Form 10-Ks) using decoupled generator (<span class="mono">qwen3.8-27b</span>), judge (<span class="mono">gpt-oss-20b</span>), and deterministic <span class="mono">numeric_verifier.py</span> catching 66/120 ungrounded Direct LLM leaks (CI #48474889931).</li>
+    <li>Engineered table-header replication, per-ticker quota routing, and <strong>Hybrid RRF + Cross-Encoder reranking</strong>, lifting <strong>HitRate@5 to 72.2%</strong>, doubling comparative recall (<strong>33.3% &rarr; 66.7%</strong>), raising Faithfulness to <strong>4.12/5.0</strong> (<strong>89.2%</strong> citation validity), and achieving <strong>100.0% trap abstention</strong>.</li>
   </ul>
 
   <div class="entry-head">
-    <span><strong>Neural Bates DML: Sobolev Option Pricing Surrogate</strong> | <em>PyTorch, Carr-Madan FFT, Sobolev DML</em></span>
+    <span><strong>Neural Bates DML: Sobolev Option Pricing Surrogate</strong> | <em>PyTorch, Carr-Madan FFT, Hybrid L-BFGS-B</em></span>
     <span class="mono">github.com/Amanatar/neural-bates-dml</span>
   </div>
   <ul>
-    <li>Trained a twin-network <strong>PyTorch</strong> surrogate for the 10-parameter <strong>Bates SVJD</strong> jump-diffusion model on analytical Carr-Madan FFT option prices and exact Greeks (<strong>&Delta;, V, Jacobians</strong>), evaluating a <strong>128-option batch in 0.40 ms on CPU</strong> with zero NaN instability (CI #41193397993).</li>
+    <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on Carr-Madan FFT prices &amp; Greeks (<strong>&Delta;, V, Jacobians</strong>): cuts Delta RMSE <strong>36.0%</strong> (<strong>1.544 ms / 128-batch CPU</strong>), calibrates SPY in <strong>6.07 s</strong> (97.9% arbitrage pass), and achieves <strong>6.1 bps crash IV RMSE in 2.14 s</strong> (5.7&times; FFT) (CI #48346176201).</li>
   </ul>
 
   <div class="entry-head">
-    <span><strong>Kronos v1.0.0 &amp; TRACE-Fin: Point-in-Time Conformal Econometrics</strong> | <em>Python, Conformal CQR</em></span>
-    <span class="mono">github.com/Amanatar/TRACE-Fin</span>
+    <span><strong>TRACE-Fin &amp; Standalone Kronos v1.0.0: Conformal Econometrics</strong> | <em>Python, Conformal ACI, Bowley Sizing</em></span>
+    <span class="mono">github.com/Amanatar/kronos-uncertainty-audit</span>
   </div>
   <ul>
-    <li>Audited asymmetric tail sizing across <strong>4,450 out-of-sample asset-days (890 NYSE sessions, 2023&ndash;2026)</strong> net of 25 bps costs; Bowley quantile skewness sizing cut maximum drawdown by <strong>30% (-0.14% vs. -0.20%)</strong> with deterministic replication (&lt; 3.33e-16) in <strong>0.47s</strong>.</li>
-    <li>Enforced strict point-in-time cutoff invariance (<span class="mono">cutoff_validator.py</span>, 0 lookahead leakage), HMM regime detection, and calibrated <strong>90% (alpha = 0.10) conformal intervals</strong> in <strong>0.04s</strong> (CI #41193425227).</li>
+    <li>Audited 1,772 OOS trading days net of 10 bps (<span class="mono">auditable-regime-aware-agentic-forecasting</span>, CI #48347755329): <strong>1.189 Net Sharpe</strong> vs. 1.110 Trend-Only &amp; 0.963 B&amp;H, 0 lookahead leakage, <strong>93.60% stress ACI coverage</strong>; standalone Kronos cuts Max DD <strong>30% (-0.14% vs. -0.20%)</strong> across 4,450 asset-days in <strong>0.53s</strong> (CI #48344831110).</li>
   </ul>
 
   <div class="entry-head">
