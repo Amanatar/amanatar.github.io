@@ -55,7 +55,7 @@
 % SUMMARY
 \section*{SUMMARY}
 \noindent
-Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks Master} pursuing an \textbf{M.Sc. in Financial Engineering at WorldQuant University}. Ranked \textbf{\#30 Worldwide on Kaggle (Top 0.05\%, 40 Medals)} and \textbf{Gold Level on WorldQuant BRAIN}, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
+Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks Master} pursuing an \textbf{M.Sc. in Financial Engineering at WorldQuant University}. Ranked \textbf{\#30 Worldwide on Kaggle (Top 0.05\%, 40 Medals)} and \textbf{Gold Level on WorldQuant BRAIN}, with verified experience shipping stateful AWS EC2 LLM failover APIs, 480-run SEC 10-K Hybrid RAG + XBRL benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 9/9 Ubuntu 24.04 CI code repositories.
 
 % TECHNICAL SKILLS
 \section*{TECHNICAL SKILLS}
@@ -89,23 +89,23 @@ Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks M
 \end{itemize}
 
 % SELECTED SYSTEMS & RESEARCH
-\section*{SELECTED EMPIRICAL SYSTEMS \& RESEARCH (11/11 PUBLIC REPOS CI VERIFIED)}
-\noindent\textbf{FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark} \ $\cdot$ \ \href{https://github.com/Amanatar/FinFaithful-RAG}{github.com/Amanatar/FinFaithful-RAG} (CI \#48474889931)
+\section*{SELECTED EMPIRICAL SYSTEMS \& RESEARCH (9/9 PUBLIC CODE REPOS CI VERIFIED)}
+\noindent\textbf{FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark} \ $\cdot$ \ \href{https://github.com/Amanatar/FinFaithful-RAG}{github.com/Amanatar/FinFaithful-RAG} (CI \#49603403095)
 \begin{itemize}
-    \item Evaluated 4 retrieval tiers across \textbf{480 live runs} (120 audited questions over \textbf{AAPL, MSFT, NVDA, JPM, GOOGL} Form 10-Ks) using decoupled generator (\texttt{qwen3.8-27b}), judge (\texttt{gpt-oss-20b}), and \texttt{numeric\_verifier.py} catching 66/120 ungrounded Direct LLM leaks.
-    \item Engineered Markdown table-header replication, per-ticker quota routing, and \textbf{Hybrid RRF + Cross-Encoder reranking}, lifting \textbf{HitRate@5 to 72.2\%}, doubling comparative recall (\textbf{33.3\% $\rightarrow$ 66.7\%}), raising Faithfulness from \textbf{2.66/5.0 to 4.12/5.0} (\textbf{89.2\%} citation validity), and achieving \textbf{100.0\% trap abstention}.
+    \item Evaluated 4 retrieval tiers across \textbf{480 live runs} (120 Form 10-K questions over \textbf{AAPL, MSFT, NVDA, JPM, GOOGL}) with decoupled generator/judge, deterministic \texttt{numeric\_verifier.py}, and offline/live \textbf{SEC EDGAR CompanyFacts XBRL} lookup.
+    \item Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (\textbf{72.2\% HitRate@5}) with XBRL facts, slashing \textbf{False Abstention 42.2\% $\rightarrow$ 2.2\%} and lifting \textbf{Faithfulness to 4.43/5.0} (\textbf{77.8\%} fact cov., \textbf{93.9\%} citations, \textbf{100.0\%} traps).
 \end{itemize}
 \vspace{1pt}
 
-\noindent\textbf{Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate} \ $\cdot$ \ \href{https://github.com/Amanatar/neural-bates-dml}{github.com/Amanatar/neural-bates-dml} (CI \#48346176201)
+\noindent\textbf{Neural Bates DML: Sobolev Pricing \& Dynamic Hedging Surrogate} \ $\cdot$ \ \href{https://github.com/Amanatar/neural-bates-dml}{github.com/Amanatar/neural-bates-dml} (CI \#49586429745)
 \begin{itemize}
-    \item Twin-network \textbf{PyTorch} surrogate for 10-D \textbf{Bates SVJD} trained on \textbf{Carr-Madan FFT} prices \& Greeks ($\Delta, \mathcal{V}$, Jacobians): cuts Delta RMSE \textbf{36.0\%} (\textbf{1.544 ms / 128-batch CPU}), calibrates SPY in \textbf{6.07 s} (97.9\% arbitrage pass), and reaches \textbf{6.1 bps crash IV RMSE in 2.14 s} (5.7$\times$ FFT) via Hybrid L-BFGS-B.
+    \item Twin-network \textbf{PyTorch} surrogate for 10-D \textbf{Bates SVJD} trained on \textbf{Carr-Madan FFT} prices \& Greeks (\textbf{1.544 ms / batch}): cuts 250-path 30d hedging Delta MAE \textbf{44.5\%} vs. Price-Only MLP (\textbf{121$\times$} faster than FFT), runs \textbf{4.0$\times$--7.6$\times$} vs. Vectorized 2D FFT (6.1--28.4 bps Hybrid), and fits \textbf{144 live SPY quotes} in \textbf{1.28 s} L-BFGS (\^{}IRX + PCP carry).
 \end{itemize}
 \vspace{1pt}
 
-\noindent\textbf{TRACE-Fin \& Kronos v1.0.0: Conformal Econometrics} \ $\cdot$ \ \href{https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting}{TRACE-Fin} (Kronos: Private Pre-Publication v2.0)
+\noindent\textbf{TRACE-Fin \& Kronos: Point-in-Time Conformal Econometrics} \ $\cdot$ \ \href{https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting}{TRACE-Fin} (CI \#49601773208 $\cdot$ Kronos: Private v2.0)
 \begin{itemize}
-    \item Enforced strict \texttt{cutoff\_validator.py} invariance across 1,772 OOS days (0 leaks, \textbf{1.189 Net Sharpe} vs. 1.110 Trend-Only \& 0.963 B\&H, \textbf{93.60\% stress ACI coverage}); standalone Kronos Bowley sizing cuts Max DD \textbf{30\% (-0.14\% vs. -0.20\%)} across 4,450 asset-days net of 25 bps ($< 3.33 \times 10^{-16}$) in \textbf{0.53s}.
+    \item Walk-forward replay (1,772 OOS days, \texttt{\^{}IRX} T-bill excess, \texttt{OnlineGaussianHMM}, coupled Gibbs--Cand\`{e}s ACI): \textbf{0.956 Excess Sharpe} (vs. 0.861 Trend \& 0.716 B\&H), \textbf{11.31\% Max DD} (PSR 0.994), \textbf{93.30\% stress ACI}, 0 leaks; private Kronos cuts Max DD \textbf{30\%} ($< 3.33\times 10^{-16}$) \& halves Winkler under return ACI.
 \end{itemize}
 \vspace{1pt}
 

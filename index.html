@@ -189,16 +189,16 @@
             <div class="hero-stat-cell">
               <span class="stat-label">Neural Bates DML</span>
               <span class="stat-value">1.54 <small style="font-size:0.95rem;color:var(--muted);">ms</small></span>
-              <span class="stat-sub">128-Option CPU · 5.7× Hybrid FFT</span>
+              <span class="stat-sub">-44.5% Hedge Δ · 7.6× VecFFT</span>
             </div>
             <div class="hero-stat-cell">
               <span class="stat-label">FinFaithful-RAG</span>
-              <span class="stat-value">72.2%</span>
-              <span class="stat-sub">Hit@5 · 100% Trap Abstain</span>
+              <span class="stat-value">4.43 <small style="font-size:0.95rem;color:var(--muted);">/5</small></span>
+              <span class="stat-sub">77.8% FactCov · 2.2% False Abstain</span>
             </div>
             <div class="hero-stat-cell">
               <span class="stat-label">Ubuntu 24.04 CI</span>
-              <span class="stat-value">11 / 11</span>
+              <span class="stat-value">9 / 9</span>
               <span class="stat-sub">Public Code Repos Passing</span>
             </div>
           </div>
@@ -281,20 +281,20 @@
               </div>
               <h3>Differential ML &amp; Sobolev Option Pricing</h3>
               <p>
-                Twin-network PyTorch surrogate for the 10-parameter Bates SVJD jump-diffusion model, supervised directly on analytical Carr-Madan FFT prices and pathwise Jacobians. Cuts Delta RMSE by 36.0%, plus a 2-Stage Hybrid Calibrator hitting 6.1 bps crash IV RMSE in 2.14s (5.7× faster than cold FFT).
+                Twin-network PyTorch surrogate for the 10-parameter Bates SVJD jump-diffusion model, supervised directly on analytical Carr-Madan FFT prices and pathwise Jacobians. Cuts OOS Delta RMSE 36.0%, cuts 250-path dynamic Delta-hedging MAE by 44.5% vs. Price-Only MLP (121× faster than FFT), and runs 4.0×–7.6× faster than Vectorized 2D FFT (6.1–28.4 bps Hybrid polish).
               </p>
               <div class="bento-visual" aria-hidden="true">
                 <svg viewBox="0 0 360 56" width="100%" height="56" fill="none">
                   <path d="M 8 18 C 70 46, 145 48, 180 41 C 228 32, 285 26, 352 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
                   <path d="M 8 36 L 352 36" stroke="var(--muted-dim)" stroke-width="1" stroke-dasharray="4 4"/>
                   <circle cx="180" cy="41" r="3.5" fill="var(--emerald)"/>
-                  <text x="172" y="14" fill="var(--emerald)" font-family="JetBrains Mono, monospace" font-size="9">ATM K/S=1.00 · 6.07 s Live SPY</text>
+                  <text x="155" y="14" fill="var(--emerald)" font-family="JetBrains Mono, monospace" font-size="9">144 Liquid SPY Quotes · 1.28 s L-BFGS</text>
                 </svg>
               </div>
             </div>
             <div class="bento-foot">
               <span>Neural Bates DML · PyTorch</span>
-              <span>L-BFGS · Carr-Madan FFT</span>
+              <span>-44.5% Hedge Δ · 97.8% Arb Pass</span>
             </div>
           </article>
 
@@ -306,20 +306,20 @@
               </div>
               <h3>Financial Econometrics &amp; Conformal Risk</h3>
               <p>
-                Strict causal walk-forward forecasting governed by <code class="font-mono" style="font-size:0.78rem;color:var(--text);">cutoff_validator.py</code>, Hidden Markov volatility regimes, and adaptive conformal intervals calibrated at 90% (<span class="math-sym">α</span> = 0.10) across 890 NYSE sessions.
+                Strict causal walk-forward forecasting governed by <code class="font-mono" style="font-size:0.78rem;color:var(--text);">cutoff_validator.py</code>, symmetric <code class="font-mono" style="font-size:0.78rem;color:var(--text);">OnlineGaussianHMM</code> regimes, and feedback-coupled Gibbs–Candès ACI intervals (^IRX excess Sharpe <strong>0.956</strong>, PSR 0.994).
               </p>
               <div class="bento-visual" aria-hidden="true">
                 <svg viewBox="0 0 360 54" width="100%" height="54" fill="none">
                   <path d="M 10 35 L 70 28 L 130 34 L 180 24 L 245 14 L 350 8" stroke="var(--emerald)" stroke-width="1.8"/>
                   <path d="M 180 18 L 245 5 L 350 2 L 350 26 L 245 28 L 180 32 Z" fill="var(--emerald-soft)"/>
                   <line x1="180" y1="4" x2="180" y2="50" stroke="var(--accent)" stroke-dasharray="3 3" stroke-width="1.2"/>
-                  <text x="188" y="48" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">Cutoff t · 93.6% Stress Coverage</text>
+                  <text x="186" y="48" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">Cutoff t · 93.3% Stress Coverage</text>
                 </svg>
               </div>
             </div>
             <div class="bento-foot">
-              <span>TRACE-Fin · Conformal CQR</span>
-              <span>1.189 Net Sharpe · OOS</span>
+              <span>TRACE-Fin · Online HMM + ACI</span>
+              <span>0.956 Excess Sharpe · 11.31% DD</span>
             </div>
           </article>
 
@@ -328,11 +328,11 @@
             <div>
               <div class="bento-top">
                 <span class="bento-num">03 / 10</span>
-                <span class="bento-badge">72.2% HitRate@5</span>
+                <span class="bento-badge">4.43/5 · 2.2% Abstain</span>
               </div>
-              <h3>Grounded Hybrid RAG &amp; Decoupled Judge</h3>
+              <h3>Grounded Hybrid RAG &amp; SEC XBRL Router</h3>
               <p>
-                Evaluates 4 retrieval tiers over 480 live SEC 10-K runs with table-header replication and Cross-Encoder reranking.
+                Evaluates 4 retrieval tiers over 480 live SEC 10-K runs with Hybrid RRF, Cross-Encoder reranking, and CompanyFacts XBRL verification (77.8% Fact Cov).
               </p>
               <div class="bento-visual">
                 <div class="mini-bars">
@@ -456,7 +456,7 @@
             <div>
               <div class="bento-top">
                 <span class="bento-num">10 / 10</span>
-                <span class="bento-badge">11 / 11 CI Verified</span>
+                <span class="bento-badge">9 / 9 CI Verified</span>
               </div>
               <h3>Ubuntu 24.04 CI/CD &amp; Reproducibility</h3>
               <p>
@@ -591,17 +591,17 @@
                 <strong id="m-smile-greeks">36.0% Lower Delta RMSE</strong>
               </div>
               <div class="metric-item">
-                <span class="mono-label">No-Arbitrage / Stability</span>
-                <strong id="m-smile-arb">97.9% Arbitrage Pass (Zero NaNs)</strong>
+                <span class="mono-label">30d Dynamic Delta-Hedging</span>
+                <strong id="m-smile-arb">-44.5% Delta MAE (121× FFT)</strong>
               </div>
               <div class="metric-item">
-                <span class="mono-label">Hybrid Calibrator Speedup</span>
-                <strong id="m-dml-speed">5.7× Crash FFT (6.07 s SPY)</strong>
+                <span class="mono-label">Calibration Speedup</span>
+                <strong id="m-dml-speed">4.0×–7.6× vs Vec2D FFT (1.28 s SPY)</strong>
               </div>
             </div>
 
             <p class="lab-note">
-              <strong>Why Sobolev Differential ML works:</strong> Classical Carr-Madan FFT calibration requires 12.30 s on crash surfaces. Training a twin-network surrogate simultaneously on option prices and pathwise Greeks cuts Delta RMSE by 36.0% (1.544 ms CPU batch), and warm-starting bounded FFT via 2-Stage Hybrid Calibration reaches 6.1 bps crash IV RMSE in 2.14 s.
+              <strong>Why Sobolev Differential ML works:</strong> Training a twin-network surrogate simultaneously on Carr-Madan FFT prices and exact pathwise Greeks cuts OOS Delta RMSE by 36.0% (1.544 ms 128-batch CPU) and slashes 250-path dynamic Bates delta-hedging error by 44.5% vs. a Price-Only MLP while evaluating 121× faster than FFT finite differences. Against a vectorized 2D NumPy FFT baseline (0.67–1.20 s), Sobolev DML calibrates in 0.16–0.17 s (4.0×–7.6×) and Hybrid DML→FFT polish hits 6.1–28.4 bps in 0.53–0.59 s.
             </p>
           </div>
 
@@ -663,13 +663,13 @@
                 </div>
                 <div class="rag-score-bar">
                   <span>Metric</span>
-                  <strong id="rag-hybrid-score" style="color:var(--emerald);">Hit@5: 72.2% · Faithfulness: 4.12/5.0</strong>
+                  <strong id="rag-hybrid-score" style="color:var(--emerald);">Hit@5: 72.2% · Faith: 4.43/5.0 · FactCov: 77.8%</strong>
                 </div>
               </div>
             </div>
 
             <p class="lab-note">
-              <strong>Why decoupled LLM-as-a-Judge auditing matters:</strong> Evaluated over 480 decoupled runs (`qwen3.8-27b` generator, `gpt-oss-20b` independent judge) across 120 Form 10-K questions: table-header replication and Cross-Encoder reranking double cross-company recall (33.3% → 66.7%) and enforce 100.0% abstention across 30 adversarial hallucination traps.
+              <strong>Why decoupled LLM-as-a-Judge auditing matters:</strong> Evaluated over 480 decoupled runs (<code>qwen3.8-27b</code> with RPD/TPD failover to <code>gpt-oss-120b</code>; <code>gpt-oss-20b</code> judge) across 120 Form 10-K questions: fixing single-paragraph truncation and wiring SEC EDGAR CompanyFacts XBRL slashed false abstentions from 42.2% to 2.2%, lifted Faithfulness to 4.43/5.0 (93.9% citations), and preserved 100.0% trap abstention.
             </p>
           </div>
         </div>
@@ -719,12 +719,12 @@
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Audited return-forecasting framework built around <code>cutoff_validator.py</code> checks guaranteeing 0 lookahead violations across 1,772 OOS trading days. Delivers <strong>1.189 Net Sharpe</strong> (vs. 1.110 matched Causal Trend Long-Only &amp; 0.963 Buy &amp; Hold) and <strong>11.76% Max Drawdown</strong> (96.9%–97.4% block-bootstrap DD compression) with <strong>93.60% stress 90% ACI coverage</strong>.
+                  Audited return-forecasting framework enforcing strict <code>cutoff_validator.py</code> point-in-time checks (0 / 1,772 violations), a causal 2-state Hamilton <code>OnlineGaussianHMM</code>, and feedback-coupled Gibbs–Candès ACI sizing net of <code>^IRX</code> T-bill yields (0–50 bps sweep). Delivers <strong>0.956 Excess Net Sharpe</strong> (vs. 0.861 Trend-Only, 0.716 Buy &amp; Hold, 0.637 Risk Parity), <strong>11.31% Max Drawdown</strong> (96.9% / 95.8% bootstrap DD reduction, PSR 0.9938, DSR 0.9072), and <strong>93.30% High-Vol stress ACI coverage</strong> across COVID &amp; 2022 Bear regimes.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48347755329 · Ubuntu 24.04 · Python 3.11]
+                <div class="drawer-ci-box">[GitHub Actions Run #49601773208 · Ubuntu 24.04 · Python 3.11]
 cutoff_validator: strictly enforced (0/1,772 violations, 100.0% leak detection)
-5-Track Ablation: TRACE-Fin 1.189 Sharpe vs Trend-Only 1.110 vs B&amp;H 0.963
-31 passed in 15.59s</div>
+6-Track (^IRX Excess): TRACE-Fin 0.956 Sharpe (11.31% DD) vs Trend 0.861 vs B&amp;H 0.716
+32 passed in 8.51s (incl. OnlineGaussianHMM causal invariance &amp; 0-50 bps sweep)</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/TRACE-Fin" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -748,20 +748,19 @@ cutoff_validator: strictly enforced (0/1,772 violations, 100.0% leak detection)
                 <span class="tag-pill">Carr-Madan FFT</span>
               </div>
               <div class="work-meta-right">
-                <span class="work-badge-metric">1.544 ms / 5.7× Hybrid</span>
+                <span class="work-badge-metric">-44.5% Hedge Δ · 7.6× VecFFT</span>
                 <span class="work-expand-icon" aria-hidden="true">▾</span>
               </div>
             </div>
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Supervised simultaneously on analytical prices and Greeks (<code>0.51 MB</code> checkpoint). Cuts out-of-sample <strong>Delta RMSE by 36.0%</strong> and <strong>Price RMSE by 30.2%</strong> (`1.544 ms` 128-batch CPU), hits <strong>6.07 s live SPY calibration</strong> (`97.9%` no-arbitrage pass rate), and pairs with a <strong>2-Stage Hybrid DML→FFT Calibrator</strong> achieving <strong>6.1 bps crash IV RMSE in 2.14 s</strong> (5.7× vs. 12.30 s cold FFT).
+                  Supervised simultaneously on analytical prices and Greeks (<code>0.51 MB</code> checkpoint): cuts OOS Delta RMSE 36.0% (1.544 ms 128-batch CPU) and cuts 250-path dynamic Delta-hedging MAE by <strong>44.5%</strong> vs. Price-Only MLP (121× faster than FFT finite diff). Runs <strong>4.0×–7.6× faster</strong> than Vectorized 2D FFT (0.16s vs. 0.67–1.20s, Hybrid polish 6.1–28.4 bps in 0.53–0.59s) and calibrates live RTH <strong>144-contract SPY</strong> (100% valid bid/ask, ^IRX + Put-Call Parity q) in 1.28 s L-BFGS (97.8% arbitrage pass, 7.0× fewer FFT fevs in Hybrid).
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48346176201 · Ubuntu 24.04 · Python 3.11]
-test_no_arbitrage_bounds_projection: PASSED
-test_hybrid_dml_fft_calibrator: PASSED [Crash Jump 2.14s / 6.1 bps vs 12.30s cold FFT]
-test_spy_surface_calibration: PASSED [97.9% arbitrage pass in 6.07 s]
-12 passed in 30.10s</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49586429745 · Ubuntu 24.04 · Python 3.11]
+test_spy_snapshot_liquidity_and_carry_invariance: PASSED [100% valid bid/ask, 1.11e-16]
+test_vectorized_fft_calibration_and_hedging_backtest: PASSED [-44.5% Hedge Delta MAE]
+14 passed in 5.51s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/neural-bates-dml" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/neural-bates-dml" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -785,19 +784,19 @@ test_spy_surface_calibration: PASSED [97.9% arbitrage pass in 6.07 s]
                 <span class="tag-pill">Cross-Encoder</span>
               </div>
               <div class="work-meta-right">
-                <span class="work-badge-metric">72.2% HitRate@5</span>
+                <span class="work-badge-metric">4.43/5 · 2.2% False Abstain</span>
                 <span class="work-expand-icon" aria-hidden="true">▾</span>
               </div>
             </div>
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Evaluated 4 retrieval modes across 480 live runs over 120 ground-truth questions. Hybrid RRF + Cross-Encoder lifts HitRate@5 to <strong>72.2%</strong> (vs. 54.4% BM25, 44.4% FAISS), reaches <strong>89.2% citation validity</strong>, and achieves <strong>100.0% trap abstention</strong>. Deterministic <code>numeric_verifier.py</code> catches <strong>66 / 120 ungrounded Direct LLM leaks</strong> while passing 120 / 120 Hybrid runs (`Dockerfile` + modular `src/benchmarks/`).
+                  Evaluated 4 retrieval modes across 480 live runs over 120 Form 10-K questions. Eliminated single-paragraph prose truncation wipes, added deterministic <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (<code>xbrl_lookup.py</code>) + multi-model Groq failover, slashing <strong>False Abstention from 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>4.70/5.0</strong> Relevance, <strong>77.8%</strong> Numeric Fact Coverage, <strong>93.9%</strong> citation validity) alongside <strong>72.2% HitRate@5</strong> and <strong>100.0% trap abstention</strong>.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48474889931 · Ubuntu 24.04 · Python 3.11]
-benchmark_validator: 120 / 120 passed (JPM_2025 sync verified)
-test_numeric_verifier_catches_parametric_leak_regression: PASSED
-7 passed on clean Ubuntu CI runner</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49603403095 · Ubuntu 24.04 · Python 3.11]
+480/480 Hard Gate PASSED (Hybrid: 4.43 Faith / 77.8% FactCov / 2.2% FalseAbstain / 100% Trap)
+test_single_paragraph_prose_chunk_never_wiped_by_trimmer + xbrl_lookup: PASSED
+9 passed in 14.02s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -863,11 +862,11 @@ test_bowley_quantile_skewness: PASSED [Deterministic float64 epsilon &lt; 3.33e-
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Deployed FinWiser on AWS EC2 (Ubuntu + systemd daemonization) with live circuit-breaker failover intercepting Gemini API HTTP 429 rate-limit drops and routing to NVIDIA NIM with zero session loss. Built Bedrock Knowledge Bases Q&amp;A pipeline and MLflow hyperparameter sweeps.
+                  Deployed FinWiser on AWS EC2 (Ubuntu + systemd daemonization) with a stateful <code>CLOSED / OPEN / HALF_OPEN</code> circuit breaker (<code>ProviderCircuitBreaker</code>) intercepting Gemini API HTTP 429 drops and routing to NVIDIA NIM (<code>integrate.api.nvidia.com/v1</code>) with zero session loss. Built Bedrock Knowledge Bases Q&amp;A pipeline and MLflow hyperparameter sweeps (<code>MLOPS_task_1/</code>).
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48475511061 · Ubuntu 24.04 · Python 3.11]
-Primary Gemini simulated 429 ResourceExhausted -&gt; NVIDIA NIM failover &lt; 50ms
-finadvisor_ai/Dockerfile added | 4 passed</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49603091931 · Ubuntu 24.04 · Python 3.11]
+test_stateful_circuit_breaker_transitions_and_live_nim_hook: PASSED [CLOSED->OPEN->HALF_OPEN]
+finadvisor_ai/Dockerfile verified | 5 passed in 2.02s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/IRL_Data_Science_-_GenAi_Internship" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://github.com/Amanatar/IRL_Data_Science_-_GenAi_Internship/actions" target="_blank" rel="noopener" class="drawer-btn">Inspect Live CI Run ↗</a>
@@ -1093,7 +1092,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
                 A pricing network trained exclusively on option values can match isolated quotes while producing wildly erratic sensitivities (Delta and Vega). In derivatives hedging, the derivative of the price surface matters just as much as the price itself.
               </p>
               <p>
-                By embedding pathwise analytical sensitivities directly into the loss objective (Sobolev training), <strong>Neural Bates DML</strong> learns the true tangent manifold of the 10-D jump-diffusion surface. This inductive constraint drops Delta RMSE by 36.0% (`1.544 ms` 128-contract CPU batch) and warm-starts bounded FFT calibration in 2.14 s on crash surfaces.
+                By embedding pathwise analytical sensitivities directly into the loss objective (Sobolev training), <strong>Neural Bates DML</strong> learns the true tangent manifold of the 10-D jump-diffusion surface. This inductive constraint drops OOS Delta RMSE by 36.0% (<code>1.544 ms</code> 128-contract CPU batch), cuts 250-path dynamic hedging Delta MAE by 44.5% vs. a Price-Only MLP, and warm-starts live 144-contract SPY FFT polish with 7.0&times; fewer function evaluations.
               </p>
             </div>
           </article>
@@ -1150,10 +1149,10 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">FINANCIAL NLP</span>
-                <span class="trust-badge">CI #48474889931</span>
+                <span class="trust-badge">CI #49603403095</span>
               </div>
               <h3>FinFaithful-RAG Benchmark</h3>
-              <p>480 live decoupled runs over SEC 10-K filings; 72.2% HitRate@5, 100.0% trap abstention, and deterministic numeric verification.</p>
+              <p>480 live decoupled runs over SEC 10-K filings + XBRL CompanyFacts; 4.43/5.0 Faithfulness, 77.8% Fact Coverage, 2.2% false abstain, 100.0% trap defense.</p>
             </div>
             <a href="https://huggingface.co/spaces/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="trust-link">Explore Live Space ↗</a>
           </div>
@@ -1162,10 +1161,10 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">DIFFERENTIAL ML</span>
-                <span class="trust-badge">1.544 ms / 5.7× Hybrid</span>
+                <span class="trust-badge">CI #49586429745</span>
               </div>
               <h3>Neural Bates DML Surrogate</h3>
-              <p>Twin-network PyTorch option pricer supervised on Carr-Madan FFT prices &amp; Greeks, with 2-Stage Hybrid L-BFGS-B surface calibration.</p>
+              <p>Twin-network PyTorch option pricer supervised on Carr-Madan FFT prices &amp; Greeks (-44.5% dynamic Delta-hedging MAE, 4.0×–7.6× Vec2D FFT, 144 live SPY quotes).</p>
             </div>
             <a href="https://github.com/Amanatar/neural-bates-dml" target="_blank" rel="noopener" class="trust-link">Audit Differential ML ↗</a>
           </div>
@@ -1174,10 +1173,10 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">ECONOMETRICS</span>
-                <span class="trust-badge">Run #48347755329</span>
+                <span class="trust-badge">CI #49601773208</span>
               </div>
               <h3>TRACE-Fin &amp; Kronos v1.0.0</h3>
-              <p>Strict timestamp cutoff checks (0 lookahead leakage), isolated causal trend ablation, and standalone Kronos tail sizing (-30% MaxDD).</p>
+              <p>0.956 ^IRX Excess Sharpe (11.31% MaxDD, 93.30% stress ACI, 0 leaks) across 1,772 OOS days, plus private Kronos v2.0 return-scaled HAC uncertainty audit.</p>
             </div>
             <a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" target="_blank" rel="noopener" class="trust-link">Audit Public TRACE-Fin Engine ↗</a>
           </div>
@@ -1367,7 +1366,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
 
           <h2 class="resume-sec">Summary</h2>
           <p style="font-size:8.8pt; line-height:1.35; margin-bottom:6pt; text-align:justify;">
-            Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
+            Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping stateful AWS EC2 LLM failover APIs, 480-run SEC 10-K Hybrid RAG + XBRL benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 9/9 Ubuntu 24.04 CI code repositories.
           </p>
 
           <h2 class="resume-sec">Technical Skills</h2>
@@ -1419,29 +1418,29 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             </ul>
           </div>
 
-          <h2 class="resume-sec">Selected Empirical Systems &amp; Research (11/11 Public Repos CI Verified)</h2>
+          <h2 class="resume-sec">Selected Empirical Systems &amp; Research (9/9 Public Code Repos CI Verified)</h2>
           <div style="margin-bottom:6pt;">
             <div style="font-weight:700; font-size:8.8pt;">
-              FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark (CI #48474889931)
+              FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (CI #49603403095)
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
-              <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks) with decoupled generator (<code>qwen3.8-27b</code>), judge (<code>gpt-oss-20b</code>), and deterministic <code>numeric_verifier.py</code> catching 66/120 ungrounded Direct LLM leaks.</li>
-              <li>Hybrid RRF (BM25 + FAISS) + Cross-Encoder reranking lifted <strong>HitRate@5 from 44.4%/54.4% to 72.2%</strong>, doubled comparative recall (<strong>33.3% → 66.7%</strong>), raised Faithfulness to <strong>4.12/5.0</strong> (<strong>89.2%</strong> citation validity), and hit <strong>100.0% trap abstention</strong>.</li>
+              <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks) with decoupled generator/judge, deterministic <code>numeric_verifier.py</code>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup.</li>
+              <li>Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (<strong>72.2% HitRate@5</strong>) with XBRL lookup, slashing <strong>False Abstention 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>77.8%</strong> fact cov., <strong>93.9%</strong> citations, <strong>100.0% trap abstention</strong>).</li>
             </ul>
 
             <div style="font-weight:700; font-size:8.8pt;">
-              Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (CI #48346176201)
+              Neural Bates DML: Sobolev Pricing &amp; Dynamic Hedging Surrogate (CI #49586429745)
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
-              <li>Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices &amp; Greeks: cuts Delta RMSE <strong>36.0%</strong> (<code>1.544 ms</code> 128-batch CPU), calibrates live SPY in <strong>6.07 s</strong> (97.9% arbitrage pass), and achieves <strong>6.1 bps crash IV RMSE in 2.14 s</strong> (5.7× FFT) via Hybrid L-BFGS-B.</li>
+              <li>Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices &amp; Greeks (<code>1.544 ms</code> batch): cuts 250-path 30d hedging Delta MAE <strong>44.5%</strong> vs. Price-Only MLP (121× faster than FFT), runs <strong>4.0×–7.6×</strong> vs. Vectorized 2D FFT (6.1–28.4 bps Hybrid), and calibrates <strong>144 live SPY quotes</strong> in 1.28 s L-BFGS (^IRX + PCP carry).</li>
             </ul>
 
             <div style="font-weight:700; font-size:8.8pt;">
-              TRACE-Fin (CI #48347755329) &amp; Kronos v1.0.0 (CI #48344831110): Conformal Econometrics
+              TRACE-Fin (CI #49601773208) &amp; Kronos (Private v2.0): Point-in-Time Conformal Econometrics
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
-              <li>Walk-forward replay (1,772 OOS days): <strong>1.189 Net Sharpe</strong> (vs. 1.110 Trend-Only &amp; 0.963 B&amp;H), <strong>11.76% Max DD</strong> (96.9%–97.4% bootstrap DD reduction), <strong>93.60% stress ACI coverage</strong>, and 0/1,772 lookahead leaks.</li>
-              <li>Kronos v1.0.0 (Private Pre-Publication Research · v2.0 Scaling in Progress): Bowley skewness sizing cuts Max DD <strong>30% (-0.14% vs. -0.20%)</strong> across 4,450 asset-days net of 25 bps with &lt;3.33e-16 determinism in <strong>0.53 s</strong>.</li>
+              <li>Walk-forward replay (1,772 OOS days, <code>^IRX</code> T-bill excess, <code>OnlineGaussianHMM</code>, coupled Gibbs–Candès ACI): <strong>0.956 Excess Sharpe</strong> (vs. 0.861 Trend &amp; 0.716 B&amp;H), <strong>11.31% Max DD</strong> (PSR 0.994), <strong>93.30% stress ACI</strong>, and 0 leaks.</li>
+              <li>Kronos v1.0.0 / v2.0 (Private Pre-Publication Research · Newey-West HAC &amp; 30 assets): Bowley skewness sizing cuts Max DD <strong>30% (-0.14% vs. -0.20%)</strong> across 4,450 asset-days (&lt;3.33e-16), and return-scaled ACI halves Winkler loss (0.74 → 0.33).</li>
             </ul>
 
             <div style="font-weight:700; font-size:8.8pt;">

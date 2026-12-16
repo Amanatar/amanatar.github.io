@@ -287,12 +287,12 @@
     },
     quant: {
       title: "Quant Researcher Lens:",
-      text: "MScFE mathematical rigor (WQU MScFE 610/620), 1.544 ms Sobolev Bates pricer (5.7× Hybrid FFT), and zero-leakage TRACE-Fin / standalone Kronos conformal engines.",
+      text: "MScFE rigor, 1.544 ms Sobolev Bates pricer (-44.5% dynamic hedging Delta MAE, 4.0×–7.6× VecFFT), and 0.956 Excess Sharpe TRACE-Fin / private Kronos v2.0 conformal engines.",
       highlightIdxs: [1, 2, 4, 6, 10]
     },
     genai: {
       title: "GenAI & LLM Engineer Lens:",
-      text: "480-run SEC 10-K Hybrid RAG evaluator (72.2% Hit@5, 100% trap defense), AWS EC2 HTTP 429 circuit-breaker failover, and Google ADK multi-agent orchestration.",
+      text: "480-run SEC 10-K Hybrid RAG + XBRL evaluator (4.43/5 Faithfulness, 77.8% FactCov, 2.2% false abstain, 100% trap defense), stateful AWS EC2 circuit breaker, and Google ADK.",
       highlightIdxs: [3, 5, 6, 8]
     },
     mlops: {
@@ -795,12 +795,12 @@
     tax: {
       faiss: { score: "Hit@5: 44.4% · MRR: 0.22", desc: "Retrieves narrative MD&A sections discussing tax policy but misses row-level effective tax rate reconciliation tables due to embedding dilution." },
       bm25: { score: "Hit@5: 54.4% · MRR: 0.29", desc: "Matches exact keywords 'effective tax rate' but fails cross-company alignment between Apple and Microsoft reporting nomenclatures." },
-      hybrid: { score: "Hit@5: 72.2% · Faithfulness: 4.12/5.0", desc: "Replicates Markdown table headers across AAPL Note 8 and MSFT Note 13; cross-encoder reranks exact statutory-to-effective tax percentages." }
+      hybrid: { score: "Hit@5: 72.2% · Faith: 4.43/5.0 · FactCov: 77.8%", desc: "Replicates Markdown table headers, fixes single-paragraph chunk trimming, and cross-checks SEC EDGAR CompanyFacts XBRL across AAPL Note 8 & MSFT Note 13." }
     },
     rpo: {
       faiss: { score: "Hit@5: 40.0% · MRR: 0.19", desc: "Conflates NVIDIA's multi-year cloud contract commitments with general supply purchase obligations." },
       bm25: { score: "Hit@5: 50.0% · MRR: 0.26", desc: "Locates keyword 'RPO' but misses footnote breakdowns detailing the 12-month expected recognition schedule." },
-      hybrid: { score: "Hit@5: 72.2% · Faithfulness: 4.25/5.0", desc: "Successfully isolates NVDA FY2025 Revenue Note: accurately extracts expected recognition breakdown with verified inline citation." }
+      hybrid: { score: "Hit@5: 72.2% · Faithfulness: 4.43/5.0", desc: "Successfully isolates NVDA FY2025/2026 Revenue Note with sentence-scored trimmer & XBRL grounding, cutting false abstains to 2.2%." }
     },
     trap: {
       faiss: { score: "0.0% Trap Defense (Hallucinates)", desc: "Hallucinates speculative FY2028 revenue projections by extrapolating historical growth rates into ungrounded claims." },
@@ -913,7 +913,7 @@ GitHub: https://github.com/Amanatar | Kaggle: https://www.kaggle.com/amanatar (K
 LinkedIn: https://www.linkedin.com/in/aman-atar
 
 SUMMARY:
-Machine Learning & Quantitative Systems Engineer and Kaggle Notebooks Master pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
+Machine Learning & Quantitative Systems Engineer and Kaggle Notebooks Master pursuing an M.Sc. in Financial Engineering at WorldQuant University. Ranked #30 Worldwide on Kaggle (Top 0.05%, 40 Medals) and Gold Level on WorldQuant BRAIN, with verified experience shipping stateful AWS EC2 LLM circuit-breaker APIs, 480-run SEC 10-K Hybrid RAG + XBRL benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 9/9 Ubuntu 24.04 CI code repositories.
 
 TECHNICAL SKILLS:
 - Machine Learning & Quant: Python, PyTorch, scikit-learn, LightGBM, XGBoost, CatBoost, LinearSVC, Differential ML (Sobolev Loss), Conformal Prediction (CQR), Carr-Madan FFT, Bates SVJD, HMM Regime Detection, Soft-Sinkhorn Optimal Transport
@@ -933,13 +933,13 @@ PROFESSIONAL EXPERIENCE:
 3. Edunet Foundation (AICTE × IBM SkillsBuild) — AI & Cloud Technology Intern (Sep 2025 – Oct 2025, Remote)
    - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline crisis fallbacks.
 
-SELECTED EMPIRICAL SYSTEMS & RESEARCH (11/11 PUBLIC REPOS CI VERIFIED):
-- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #48474889931)
-  Hybrid RRF (BM25 + FAISS) + Cross-Encoder lifted HitRate@5 from 44.4%/54.4% to 72.2% with 100% trap defense, 89.2% citation validity, and deterministic numeric_verifier.py guard.
-- Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate (github.com/Amanatar/neural-bates-dml · CI #48346176201)
-  Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices & Greeks (-36.0% Delta RMSE, 1.544 ms CPU batch, 6.07 s SPY calibration, 5.7x Hybrid Crash Calibrator).
-- TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #48347755329) & Kronos v1.0.0 (Private Pre-Publication Research · v2.0 Scaling in Progress): Conformal Econometrics
-  1.189 Net Sharpe vs 1.110 Trend-Only & 0.963 B&H (1,772 OOS days, 0 leaks); standalone Kronos cuts Max DD 30% (-0.14% vs -0.20%) across 4,450 asset-days in 0.53 s.
+SELECTED EMPIRICAL SYSTEMS & RESEARCH (9/9 PUBLIC CODE REPOS CI VERIFIED):
+- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #49603403095)
+  Hybrid RRF + Cross-Encoder + CompanyFacts XBRL lifted Faithfulness to 4.43/5.0 (4.70 Relevance, 77.8% Fact Coverage, 93.9% citations), cut false abstentions from 42.2% -> 2.2%, and kept 100.0% trap defense.
+- Neural Bates DML: Sobolev Differential ML Option Pricing & Hedging Surrogate (github.com/Amanatar/neural-bates-dml · CI #49586429745)
+  Twin-network PyTorch surrogate for 10-D Bates SVJD (-36.0% OOS Delta RMSE, 1.544 ms CPU batch): cuts 250-path 30d hedging Delta MAE 44.5% vs Price-Only MLP (121x faster than FFT), runs 4.0x-7.6x vs Vectorized 2D FFT (6.1-28.4 bps Hybrid), and calibrates 144 live RTH SPY quotes in 1.28s L-BFGS (^IRX + PCP carry).
+- TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #49601773208) & Kronos (Private v2.0): Conformal Econometrics
+  0.956 ^IRX Excess Sharpe vs 0.861 Trend-Only & 0.716 B&H (1,772 OOS days, 11.31% MaxDD, PSR 0.994, 93.30% stress ACI, 0 leaks); private Kronos v1/v2 cuts Max DD 30% (-0.14% vs -0.20%) & halves Winkler loss under return-scaled ACI.
 - Competitive ML Systems: LLM Behavioral Forensics & Gold Kernels (kaggle.com/amanatar)
   Reached 0.684 Public LB (Rank 353 / 5,728, Top 6%) in Name That LLM; 4 Gold notebooks led by ans-verifys (749+ upvotes).
 

@@ -12,7 +12,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 8mm 11mm;
+      margin: 6.5mm 10mm;
     }
     :root {
       --text: #1a1a1a;
@@ -31,8 +31,8 @@
       background: #f4f4f6;
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 9pt;
-      line-height: 1.32;
+      font-size: 8.5pt;
+      line-height: 1.24;
       -webkit-font-smoothing: antialiased;
     }
     .action-bar {
@@ -82,10 +82,9 @@
     }
     .resume-sheet {
       width: 210mm;
-      min-height: 297mm;
       margin: 0 auto 2rem auto;
       background: var(--bg);
-      padding: 9mm 12mm;
+      padding: 7mm 10.5mm;
       box-shadow: 0 4px 20px rgba(0,0,0,0.06);
     }
     header.resume-header {
@@ -119,17 +118,17 @@
       color: #000000;
       border-bottom: 0.75px solid var(--text);
       padding-bottom: 1.5pt;
-      margin-top: 5pt;
-      margin-bottom: 3.5pt;
+      margin-top: 4.5pt;
+      margin-bottom: 2.5pt;
     }
     p.summary {
-      font-size: 8.8pt;
-      line-height: 1.32;
+      font-size: 8.4pt;
+      line-height: 1.24;
       text-align: justify;
     }
     .skills-block {
-      font-size: 8.7pt;
-      line-height: 1.32;
+      font-size: 8.3pt;
+      line-height: 1.24;
     }
     .skills-block p {
       margin-bottom: 1.5pt;
@@ -166,9 +165,24 @@
     }
     ul.bullet-list {
       list-style-type: disc;
-      margin-left: 12pt;
-      font-size: 8.6pt;
-      line-height: 1.28;
+      margin-left: 11pt;
+      font-size: 8.2pt;
+      line-height: 1.22;
+    }
+    ul.bullet-list li {
+      margin-bottom: 1pt;
+    }
+    .exp-entry, .proj-entry, .edu-entry {
+      margin-bottom: 2.5pt !important;
+    }
+    .entry-date, .edu-line span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cert-line {
+      font-size: 8.2pt;
+      line-height: 1.22;
+      margin-bottom: 1.5pt;
     }
     ul.bullet-list li {
       margin-bottom: 1pt;
@@ -255,7 +269,7 @@
     <section>
       <h2 class="section-title">Summary</h2>
       <p class="summary">
-        Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping AWS EC2 LLM failover systems, 480-run SEC 10-K Hybrid RAG benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 11/11 Ubuntu 24.04 CI code repositories.
+        Machine Learning &amp; Quantitative Systems Engineer and <strong>Kaggle Notebooks Master</strong> pursuing an <strong>M.Sc. in Financial Engineering at WorldQuant University</strong>. Ranked <strong>#30 Worldwide on Kaggle (Top 0.05%, 40 Medals)</strong> and <strong>Gold Level on WorldQuant BRAIN</strong>, with verified experience shipping stateful AWS EC2 LLM failover APIs, 480-run SEC 10-K Hybrid RAG + XBRL benchmarks, and 1.544 ms PyTorch Differential ML option pricers verified across 9/9 Ubuntu 24.04 CI code repositories.
       </p>
     </section>
 
@@ -321,36 +335,36 @@
 
     <!-- SELECTED EMPIRICAL SYSTEMS & RESEARCH -->
     <section>
-      <h2 class="section-title">Selected Empirical Systems &amp; Research (11/11 Public Repos CI Verified)</h2>
+      <h2 class="section-title">Selected Empirical Systems &amp; Research (9/9 Public Code Repos CI Verified)</h2>
 
       <div class="proj-entry">
         <div class="entry-head">
-          <span class="entry-title">FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG Benchmark</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/FinFaithful-RAG" class="repo-link">github.com/Amanatar/FinFaithful-RAG</a> &middot; CI #48474889931</span>
+          <span class="entry-title">FinFaithful-RAG: SEC EDGAR 10-K Hybrid RAG + XBRL</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/FinFaithful-RAG" class="repo-link">Amanatar/FinFaithful-RAG</a> &middot; CI #49603403095</span>
         </div>
         <ul class="bullet-list">
-          <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong> Form 10-Ks) using decoupled generator (<code>qwen3.8-27b</code>), independent judge (<code>gpt-oss-20b</code>), and deterministic <code>numeric_verifier.py</code> catching 66/120 ungrounded Direct LLM leaks.</li>
-          <li>Engineered Markdown table-header replication, per-ticker quota routing, and <strong>Hybrid RRF + Cross-Encoder reranking</strong>, lifting <strong>HitRate@5 to 72.2%</strong>, doubling comparative recall (<strong>33.3% &rarr; 66.7%</strong>), raising Faithfulness to <strong>4.12/5.0</strong> (<strong>89.2%</strong> citation validity), and hitting <strong>100.0% trap abstention</strong>.</li>
+          <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) with decoupled generator/judge, deterministic <code>numeric_verifier.py</code>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup.</li>
+          <li>Fixed single-paragraph prose trimming and paired Hybrid RRF + Cross-Encoder (<strong>72.2% HitRate@5</strong>) with XBRL lookup, slashing <strong>False Abstention from 42.2% &rarr; 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>77.8%</strong> fact cov., <strong>93.9%</strong> citations, <strong>100.0% trap defense</strong>).</li>
         </ul>
       </div>
 
       <div class="proj-entry">
         <div class="entry-head">
-          <span class="entry-title">Neural Bates DML: Sobolev Differential ML Option Pricing Surrogate</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/neural-bates-dml" class="repo-link">github.com/Amanatar/neural-bates-dml</a> &middot; CI #48346176201</span>
+          <span class="entry-title">Neural Bates DML: Sobolev Option Pricing &amp; Hedging</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/neural-bates-dml" class="repo-link">Amanatar/neural-bates-dml</a> &middot; CI #49586429745</span>
         </div>
         <ul class="bullet-list">
-          <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on <strong>Carr-Madan FFT</strong> prices &amp; Greeks (&Delta;, &Nu;, Jacobians): cuts Delta RMSE <strong>36.0%</strong> (<strong>1.544 ms / 128-batch CPU</strong>), calibrates live SPY in <strong>6.07 s</strong> (97.9% arbitrage pass), and reaches <strong>6.1 bps crash IV RMSE in 2.14 s</strong> (5.7&times; FFT) via Hybrid L-BFGS-B.</li>
+          <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on <strong>Carr-Madan FFT</strong> prices &amp; Greeks (<strong>1.544 ms / batch</strong>): cuts 250-path 30d Delta-hedging MAE <strong>44.5%</strong> vs. Price-Only MLP (<strong>121&times; faster</strong> than FFT), runs <strong>4.0&times;&ndash;7.6&times;</strong> vs. Vectorized 2D FFT (<code>6.1&ndash;28.4 bps</code> Hybrid), and fits <strong>144 live RTH SPY quotes</strong> in <strong>1.28 s</strong> L-BFGS (<code>^IRX</code> + PCP carry).</li>
         </ul>
       </div>
 
       <div class="proj-entry">
         <div class="entry-head">
-          <span class="entry-title">TRACE-Fin &amp; Kronos v1.0.0: Point-in-Time Conformal Econometrics</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" class="repo-link">github.com/Amanatar/auditable-regime-aware-agentic-forecasting</a> &middot; Kronos: Private Pre-Publication Research (v2.0)</span>
+          <span class="entry-title">TRACE-Fin &amp; Kronos: Conformal Econometrics</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" class="repo-link">Amanatar/TRACE-Fin</a> &middot; CI #49601773208 (Kronos: Private v2.0)</span>
         </div>
         <ul class="bullet-list">
-          <li>Enforced strict <code>cutoff_validator.py</code> invariance across 1,772 OOS days (0 leaks, <strong>1.189 Net Sharpe</strong> vs. 1.110 Trend-Only &amp; 0.963 B&amp;H, <strong>93.60% stress ACI coverage</strong>); standalone Kronos Bowley sizing cuts Max DD <strong>30% (-0.14% vs. -0.20%)</strong> across 4,450 asset-days net of 25 bps (&lt; 3.33e-16 determinism) in <strong>0.53s</strong>.</li>
+          <li>Walk-forward replay (1,772 OOS days, <code>^IRX</code> excess returns, <code>OnlineGaussianHMM</code>, coupled Gibbs&ndash;Cand&egrave;s ACI): <strong>0.956 Excess Sharpe</strong> (vs. 0.861 Trend &amp; 0.716 B&amp;H), <strong>11.31% Max DD</strong> (<code>PSR 0.994</code>), <strong>93.30% stress ACI</strong>, 0 leaks; private Kronos cuts Max DD <strong>30%</strong> (<code>&lt; 3.33e-16</code>) &amp; halves Winkler under return ACI.</li>
         </ul>
       </div>
 
@@ -377,7 +391,7 @@
       </div>
       <div class="edu-entry">
         <div class="edu-line">
-          <span><strong>Indian Institute of Technology (IIT) Hyderabad</strong> &mdash; <em>Coursework in AI, Machine Learning &amp; Autonomous Systems</em></span>
+          <span><strong>Indian Institute of Technology (IIT) Hyderabad</strong> &mdash; <em>AI, ML &amp; Autonomous Systems</em></span>
           <span><strong>2025 – Feb 2026</strong></span>
         </div>
       </div>
