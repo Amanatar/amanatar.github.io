@@ -177,8 +177,7 @@
     <span>Hyderabad, India (Remote)</span>
   </div>
   <ul>
-    <li>Built an end-to-end 4-stage clinical hypertension risk stratification system (<strong>Normal, Stage-1, Stage-2, Crisis</strong>) served via a calibrated <strong>Flask</strong> web interface and REST endpoint (<span class="mono">github.com/Amanatar/hypertension-risk-assessment</span>).</li>
-    <li>Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact to eliminate distribution drift across clinical classes, verified via automated <strong>pytest</strong> HTTP 200 smoke suites in GitHub Actions CI.</li>
+    <li>Built 4-stage clinical hypertension risk stratification via an atomic <strong>ColumnTransformer Pipeline</strong> (<strong>89.79% holdout</strong>, <code>0.1541</code> Brier, <strong>91.54% Crisis recall</strong>) and validated Flask REST/UI endpoints (<span class="mono">github.com/Amanatar/hypertension-risk-assessment</span> &middot; CI #49841803384).</li>
   </ul>
 
   <div class="entry-head">
@@ -200,7 +199,7 @@
     <span class="mono">github.com/Amanatar/FinFaithful-RAG</span>
   </div>
   <ul>
-    <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) with decoupled generator/judge, deterministic <span class="mono">numeric_verifier.py</span>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (CI #49603403095).</li>
+    <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) with decoupled generator/judge, deterministic <span class="mono">numeric_verifier.py</span>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (CI #49843529795).</li>
     <li>Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (<strong>72.2% HitRate@5</strong>) with XBRL lookup, slashing <strong>False Abstention 42.2% &rarr; 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>77.8%</strong> fact cov., <strong>93.9%</strong> citations, <strong>100.0% traps</strong>).</li>
   </ul>
 
@@ -209,7 +208,7 @@
     <span class="mono">github.com/Amanatar/neural-bates-dml</span>
   </div>
   <ul>
-    <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on Carr-Madan FFT prices &amp; Greeks (<strong>1.544 ms / batch</strong>): cuts 250-path 30d hedging Delta MAE <strong>44.5%</strong> vs. Price-Only MLP (<strong>121&times; faster</strong> than FFT), runs <strong>4.0&times;&ndash;7.6&times;</strong> vs. Vectorized 2D FFT (<code>6.1&ndash;28.4 bps</code> Hybrid), and fits <strong>144 live RTH SPY quotes</strong> in <strong>1.28 s</strong> L-BFGS (<code>^IRX</code> + PCP carry, CI #49586429745).</li>
+    <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on Carr-Madan FFT prices &amp; Greeks (<strong>1.544 ms / batch</strong>): cuts 250-path 30d hedging Delta MAE <strong>44.5%</strong> vs. Price-Only MLP (<strong>121&times; faster</strong> than FFT), runs <strong>4.0&times;&ndash;7.6&times;</strong> vs. Vectorized 2D FFT (<code>6.1&ndash;28.4 bps</code> Hybrid), and fits <strong>144 live RTH SPY quotes</strong> in <strong>1.28 s</strong> L-BFGS (<code>^IRX</code> + PCP carry, CI #49841953894).</li>
   </ul>
 
   <div class="entry-head">
@@ -217,7 +216,7 @@
     <span class="mono">github.com/Amanatar/auditable-regime-aware-agentic-forecasting</span>
   </div>
   <ul>
-    <li>Audited 1,772 OOS days net of 10 bps (<span class="mono">^IRX</span> excess, <span class="mono">OnlineGaussianHMM</span>, coupled Gibbs&ndash;Cand&egrave;s ACI, CI #49601773208): <strong>0.956 Excess Sharpe</strong> vs. 0.861 Trend &amp; 0.716 B&amp;H, <strong>11.31% Max DD</strong> (PSR 0.994), <strong>93.30% stress ACI</strong>, 0 leaks; private Kronos cuts Max DD <strong>30%</strong> (<code>&lt; 3.33e-16</code>) &amp; halves Winkler under return ACI.</li>
+    <li>Audited 1,772 OOS days net of 10 bps (<span class="mono">^IRX</span> excess, <span class="mono">OnlineGaussianHMM</span>, coupled Gibbs&ndash;Cand&egrave;s ACI, CI #49843078896): <strong>0.956 Excess Sharpe</strong> vs. 0.861 Trend &amp; 0.716 B&amp;H, <strong>11.31% Max DD</strong> (PSR 0.994), <strong>93.30% stress ACI</strong>, 0 leaks; private Kronos cuts Max DD <strong>30%</strong> (<code>&lt; 3.33e-16</code>) &amp; halves Winkler under return ACI.</li>
   </ul>
 
   <div class="entry-head">
@@ -225,7 +224,7 @@
     <span class="mono">kaggle.com/amanatar</span>
   </div>
   <ul>
-    <li>Reached <strong>0.684 Public LB (Rank 353 / 5,728, Top 6%)</strong> in <em>Name That LLM</em> via <span class="mono">Q3-8B</span>/<span class="mono">WeMM-4B</span> embeddings, Soft-Sinkhorn transport, ATLAS subspace scoring, and 4-view <span class="mono">LinearSVC</span> (539k sparse features); built <span class="mono">ionwraith-v18</span> over 324,884 MS/MS spectra in <em>CASMI 2026</em>; authored 4 Gold notebooks led by <span class="mono">ans-verifys</span> (<strong>749+ upvotes</strong>), alongside <strong>The Alpha Seeker</strong> multi-agent trading loop on Google ADK.</li>
+    <li>Built <strong>Alpha Seeker v2.0</strong> (<span class="mono">google-ai-agents-intensive</span>, CI #49843569286) using Google ADK + A2A DSR falsification across 24,420 asset-days (<strong>0.895 OOS Sharpe / 8.17% DD</strong> on rotation); reached <strong>0.684 LB</strong> (Top 6%) in <em>Name That LLM</em> &amp; authored 4 Gold Kaggle notebooks (<span class="mono">ans-verifys</span>).</li>
   </ul>
 
   <h2>Education</h2>

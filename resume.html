@@ -313,8 +313,7 @@
           <span>Hyderabad, India (Remote)</span>
         </div>
         <ul class="bullet-list">
-          <li>Built an end-to-end 4-stage clinical hypertension risk stratification system (<strong>Normal, Stage-1, Stage-2, Crisis</strong>) served via a calibrated <strong>Flask</strong> web interface (<a href="https://github.com/Amanatar/hypertension-risk-assessment" class="repo-link">github.com/Amanatar/hypertension-risk-assessment</a>).</li>
-          <li>Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact to prevent distribution drift across clinical classes, verified via automated <strong>pytest</strong> HTTP 200 smoke suites in GitHub Actions CI.</li>
+          <li>Built a leakage-free atomic <code>ColumnTransformer</code> &rarr; <code>LogisticRegression</code> <strong>Flask</strong> stratification service (89.06% 5-fold CV, <strong>89.79%</strong> holdout, <code>0.1541</code> Brier, <strong>91.54% Crisis recall</strong>) with strict <code>/health</code> &amp; <code>/api/predict</code> parity (<a href="https://github.com/Amanatar/hypertension-risk-assessment" class="repo-link">Amanatar/hypertension</a> &middot; CI #49841803384).</li>
         </ul>
       </div>
 
@@ -340,7 +339,7 @@
       <div class="proj-entry">
         <div class="entry-head">
           <span class="entry-title">FinFaithful-RAG: SEC EDGAR 10-K Hybrid RAG + XBRL</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/FinFaithful-RAG" class="repo-link">Amanatar/FinFaithful-RAG</a> &middot; CI #49603403095</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/FinFaithful-RAG" class="repo-link">Amanatar/FinFaithful-RAG</a> &middot; CI #49843529795</span>
         </div>
         <ul class="bullet-list">
           <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) with decoupled generator/judge, deterministic <code>numeric_verifier.py</code>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup.</li>
@@ -351,7 +350,7 @@
       <div class="proj-entry">
         <div class="entry-head">
           <span class="entry-title">Neural Bates DML: Sobolev Option Pricing &amp; Hedging</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/neural-bates-dml" class="repo-link">Amanatar/neural-bates-dml</a> &middot; CI #49586429745</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/neural-bates-dml" class="repo-link">Amanatar/neural-bates-dml</a> &middot; CI #49841953894</span>
         </div>
         <ul class="bullet-list">
           <li>Twin-network <strong>PyTorch</strong> surrogate for 10-D <strong>Bates SVJD</strong> trained on <strong>Carr-Madan FFT</strong> prices &amp; Greeks (<strong>1.544 ms / batch</strong>): cuts 250-path 30d Delta-hedging MAE <strong>44.5%</strong> vs. Price-Only MLP (<strong>121&times; faster</strong> than FFT), runs <strong>4.0&times;&ndash;7.6&times;</strong> vs. Vectorized 2D FFT (<code>6.1&ndash;28.4 bps</code> Hybrid), and fits <strong>144 live RTH SPY quotes</strong> in <strong>1.28 s</strong> L-BFGS (<code>^IRX</code> + PCP carry).</li>
@@ -361,7 +360,7 @@
       <div class="proj-entry">
         <div class="entry-head">
           <span class="entry-title">TRACE-Fin &amp; Kronos: Conformal Econometrics</span>
-          <span class="entry-date"><a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" class="repo-link">Amanatar/TRACE-Fin</a> &middot; CI #49601773208 (Kronos: Private v2.0)</span>
+          <span class="entry-date"><a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" class="repo-link">Amanatar/TRACE-Fin</a> &middot; CI #49843078896 (Kronos: Private v2.0)</span>
         </div>
         <ul class="bullet-list">
           <li>Walk-forward replay (1,772 OOS days, <code>^IRX</code> excess returns, <code>OnlineGaussianHMM</code>, coupled Gibbs&ndash;Cand&egrave;s ACI): <strong>0.956 Excess Sharpe</strong> (vs. 0.861 Trend &amp; 0.716 B&amp;H), <strong>11.31% Max DD</strong> (<code>PSR 0.994</code>), <strong>93.30% stress ACI</strong>, 0 leaks; private Kronos cuts Max DD <strong>30%</strong> (<code>&lt; 3.33e-16</code>) &amp; halves Winkler under return ACI.</li>

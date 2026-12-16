@@ -927,21 +927,20 @@ PROFESSIONAL EXPERIENCE:
    - Benchmarked 5 sentiment models in MLflow on Flipkart review data (macro F1 82.12%), serving winning model via Flask on EC2.
 
 2. TheSmartBridge — Machine Learning Engineer Intern (Nov 2025 – Jan 2026, Remote)
-   - Built 4-stage clinical hypertension risk stratification system (Normal, Stage-1, Stage-2, Crisis) served via Flask (github.com/Amanatar/hypertension-risk-assessment).
-   - Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact, verified via pytest suites in GitHub Actions CI.
+   - Built 4-stage clinical hypertension risk stratification system (Normal, Stage-1, Stage-2, Crisis) via a leakage-free atomic sklearn Pipeline (89.79% holdout acc, 91.54% Crisis recall, Brier 0.1541) and Flask REST/UI API (CI #49841803384).
 
 3. Edunet Foundation (AICTE × IBM SkillsBuild) — AI & Cloud Technology Intern (Sep 2025 – Oct 2025, Remote)
    - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline crisis fallbacks.
 
 SELECTED EMPIRICAL SYSTEMS & RESEARCH (9/9 PUBLIC CODE REPOS CI VERIFIED):
-- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #49603403095)
+- FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #49843529795)
   Hybrid RRF + Cross-Encoder + CompanyFacts XBRL lifted Faithfulness to 4.43/5.0 (4.70 Relevance, 77.8% Fact Coverage, 93.9% citations), cut false abstentions from 42.2% -> 2.2%, and kept 100.0% trap defense.
-- Neural Bates DML: Sobolev Differential ML Option Pricing & Hedging Surrogate (github.com/Amanatar/neural-bates-dml · CI #49586429745)
+- Neural Bates DML: Sobolev Differential ML Option Pricing & Hedging Surrogate (github.com/Amanatar/neural-bates-dml · CI #49841953894)
   Twin-network PyTorch surrogate for 10-D Bates SVJD (-36.0% OOS Delta RMSE, 1.544 ms CPU batch): cuts 250-path 30d hedging Delta MAE 44.5% vs Price-Only MLP (121x faster than FFT), runs 4.0x-7.6x vs Vectorized 2D FFT (6.1-28.4 bps Hybrid), and calibrates 144 live RTH SPY quotes in 1.28s L-BFGS (^IRX + PCP carry).
-- TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #49601773208) & Kronos (Private v2.0): Conformal Econometrics
+- TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #49843078896) & Kronos (Private v2.0): Conformal Econometrics
   0.956 ^IRX Excess Sharpe vs 0.861 Trend-Only & 0.716 B&H (1,772 OOS days, 11.31% MaxDD, PSR 0.994, 93.30% stress ACI, 0 leaks); private Kronos v1/v2 cuts Max DD 30% (-0.14% vs -0.20%) & halves Winkler loss under return-scaled ACI.
-- Competitive ML Systems: LLM Behavioral Forensics & Gold Kernels (kaggle.com/amanatar)
-  Reached 0.684 Public LB (Rank 353 / 5,728, Top 6%) in Name That LLM; 4 Gold notebooks led by ans-verifys (749+ upvotes).
+- Alpha Seeker v2.0 & Competitive ML: Multi-Agent Strategy Falsification & Gold Kernels (CI #49843569286 · kaggle.com/amanatar)
+  Google ADK + A2A synthesis with Bailey-Lopez de Prado DSR gate across 24,420 asset-days (0.895 OOS Sharpe / 8.17% DD on ETF rotation vs 16.09% Naive); 0.684 Public LB in Name That LLM; 4 Gold notebooks.
 
 EDUCATION:
 - WorldQuant University — M.Sc. in Financial Engineering (MScFE) | 2025 – Present

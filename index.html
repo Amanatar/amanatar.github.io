@@ -721,10 +721,10 @@
                 <p class="drawer-desc">
                   Audited return-forecasting framework enforcing strict <code>cutoff_validator.py</code> point-in-time checks (0 / 1,772 violations), a causal 2-state Hamilton <code>OnlineGaussianHMM</code>, and feedback-coupled Gibbs–Candès ACI sizing net of <code>^IRX</code> T-bill yields (0–50 bps sweep). Delivers <strong>0.956 Excess Net Sharpe</strong> (vs. 0.861 Trend-Only, 0.716 Buy &amp; Hold, 0.637 Risk Parity), <strong>11.31% Max Drawdown</strong> (96.9% / 95.8% bootstrap DD reduction, PSR 0.9938, DSR 0.9072), and <strong>93.30% High-Vol stress ACI coverage</strong> across COVID &amp; 2022 Bear regimes.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #49601773208 · Ubuntu 24.04 · Python 3.11]
-cutoff_validator: strictly enforced (0/1,772 violations, 100.0% leak detection)
+                <div class="drawer-ci-box">[GitHub Actions Run #49843078896 · Ubuntu 24.04 · Python 3.11]
+cutoff_validator + verify_ground_truth + ruff: PASSED (0/1,772 violations)
 6-Track (^IRX Excess): TRACE-Fin 0.956 Sharpe (11.31% DD) vs Trend 0.861 vs B&amp;H 0.716
-32 passed in 8.51s (incl. OnlineGaussianHMM causal invariance &amp; 0-50 bps sweep)</div>
+35 passed in 11.53s (incl. OnlineGaussianHMM causal invariance &amp; bitwise replay &lt;1e-12)</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/TRACE-Fin" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -757,10 +757,10 @@ cutoff_validator: strictly enforced (0/1,772 violations, 100.0% leak detection)
                 <p class="drawer-desc">
                   Supervised simultaneously on analytical prices and Greeks (<code>0.51 MB</code> checkpoint): cuts OOS Delta RMSE 36.0% (1.544 ms 128-batch CPU) and cuts 250-path dynamic Delta-hedging MAE by <strong>44.5%</strong> vs. Price-Only MLP (121× faster than FFT finite diff). Runs <strong>4.0×–7.6× faster</strong> than Vectorized 2D FFT (0.16s vs. 0.67–1.20s, Hybrid polish 6.1–28.4 bps in 0.53–0.59s) and calibrates live RTH <strong>144-contract SPY</strong> (100% valid bid/ask, ^IRX + Put-Call Parity q) in 1.28 s L-BFGS (97.8% arbitrage pass, 7.0× fewer FFT fevs in Hybrid).
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #49586429745 · Ubuntu 24.04 · Python 3.11]
-test_spy_snapshot_liquidity_and_carry_invariance: PASSED [100% valid bid/ask, 1.11e-16]
+                <div class="drawer-ci-box">[GitHub Actions Run #49841953894 · Ubuntu 24.04 · Python 3.11]
+verify_ground_truth + ruff: PASSED [Static No-Arb, Put-Call Parity &amp; Autograd vs FD &lt;5e-4]
 test_vectorized_fft_calibration_and_hedging_backtest: PASSED [-44.5% Hedge Delta MAE]
-14 passed in 5.51s</div>
+19 passed in 8.27s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/neural-bates-dml" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/neural-bates-dml" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -793,10 +793,10 @@ test_vectorized_fft_calibration_and_hedging_backtest: PASSED [-44.5% Hedge Delta
                 <p class="drawer-desc">
                   Evaluated 4 retrieval modes across 480 live runs over 120 Form 10-K questions. Eliminated single-paragraph prose truncation wipes, added deterministic <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (<code>xbrl_lookup.py</code>) + multi-model Groq failover, slashing <strong>False Abstention from 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>4.70/5.0</strong> Relevance, <strong>77.8%</strong> Numeric Fact Coverage, <strong>93.9%</strong> citation validity) alongside <strong>72.2% HitRate@5</strong> and <strong>100.0% trap abstention</strong>.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #49603403095 · Ubuntu 24.04 · Python 3.11]
-480/480 Hard Gate PASSED (Hybrid: 4.43 Faith / 77.8% FactCov / 2.2% FalseAbstain / 100% Trap)
-test_single_paragraph_prose_chunk_never_wiped_by_trimmer + xbrl_lookup: PASSED
-9 passed in 14.02s</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49843529795 · Ubuntu 24.04 · Python 3.11]
+verify_ground_truth (480/480 JSONL) + ruff: PASSED [4.43 Faith / 77.8% FactCov / 2.2% FalseAbstain]
+GAAP parenthetical negative parsing + trimmer + xbrl_lookup invariants: PASSED
+13 passed in 14.84s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -880,29 +880,31 @@ finadvisor_ai/Dockerfile verified | 5 passed in 2.02s</div>
             <div class="work-row-summary">
               <span class="work-idx">06</span>
               <div class="work-info">
-                <h3>The Alpha Seeker: Multi-Agent Trading Workflow</h3>
-                <span class="work-sub">Google Agent Development Kit (ADK) multi-agent consensus architecture.</span>
+                <h3>Alpha Seeker v2.0: Multi-Agent Strategy Falsification Engine</h3>
+                <span class="work-sub">Google ADK + A2A strategy synthesis with Bailey–López de Prado DSR loop across 24,420 asset-days.</span>
               </div>
               <div class="work-tags">
-                <span class="tag-pill">Google ADK</span>
-                <span class="tag-pill">Multi-Agent</span>
-                <span class="tag-pill">Drawdown Gate</span>
+                <span class="tag-pill">Google ADK &amp; A2A</span>
+                <span class="tag-pill">Pydantic v2</span>
+                <span class="tag-pill">DSR Falsification</span>
               </div>
               <div class="work-meta-right">
-                <span class="work-badge-metric">Multi-Agent Loop</span>
+                <span class="work-badge-metric">0.895 OOS Sharpe · -60% DD</span>
                 <span class="work-expand-icon" aria-hidden="true">▾</span>
               </div>
             </div>
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Built during the 5-Day AI Agents Intensive with Google: coordinates sequential and loop agents for market signal ingestion, thesis critique, and drawdown-gated execution approval (&lt; 15% drawdown limit).
+                  Upgraded the Google AI Agents Intensive architecture into a causal modular Python + Starlette A2A + Google ADK system spanning <strong>11 assets (2018–2026, ^IRX carry)</strong>: enforces strict $\mathcal{F}_t$ data slicing, purged validation, <strong>Bailey–López de Prado Deflated Sharpe Ratio</strong>, 30 bps stress checks, and correlation-triggered T-bill defense. In unseen OOS (<code>2024–2026</code>), cuts Max DD by <strong>55.6%–81.4%</strong> vs. B&amp;H (<code>0.895</code> Sharpe / <code>8.17%</code> DD on multi-asset rotation vs. <code>0.398</code> / <code>16.09%</code> Naive Loop).
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48475515950 · Ubuntu 24.04]
-test_alpha_seeker_drawdown_halt_and_bearish_veto: PASSED [&gt;=15% DD halts execution]
-3 passed</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49843569286 · Ubuntu 24.04 · Python 3.11]
+verify_ground_truth + ruff + google.adk graph assembly: PASSED [24,420 asset-days]
+OOS Vault (2024-2026): multi_asset=0.895 Sharpe (8.17% DD) | megacap=0.733 (-61.7% DD)
+8 passed in 4.74s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/google-ai-agents-intensive" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
+                  <a href="https://github.com/Amanatar/google-ai-agents-intensive/actions" target="_blank" rel="noopener" class="drawer-btn">Inspect Live CI Run ↗</a>
                 </div>
               </div>
             </div>
@@ -914,28 +916,30 @@ test_alpha_seeker_drawdown_halt_and_bearish_veto: PASSED [&gt;=15% DD halts exec
               <span class="work-idx">07</span>
               <div class="work-info">
                 <h3>Clinical Hypertension Risk Stratification System</h3>
-                <span class="work-sub">TheSmartBridge Machine Learning Engineer Internship capstone.</span>
+                <span class="work-sub">Atomic scikit-learn ColumnTransformer Pipeline &amp; calibrated Flask REST/UI service.</span>
               </div>
               <div class="work-tags">
-                <span class="tag-pill">Flask</span>
-                <span class="tag-pill">scikit-learn</span>
-                <span class="tag-pill">Invariants</span>
+                <span class="tag-pill">Atomic Pipeline</span>
+                <span class="tag-pill">Flask + API</span>
+                <span class="tag-pill">5-Fold CV</span>
               </div>
               <div class="work-meta-right">
-                <span class="work-badge-metric">4-Stage Clinical ML</span>
+                <span class="work-badge-metric">89.8% Acc · 91.5% Crisis</span>
                 <span class="work-expand-icon" aria-hidden="true">▾</span>
               </div>
             </div>
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  4-stage clinical hypertension risk stratification (Normal, Stage-1, Stage-2, Crisis) served via calibrated Flask web interface. Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact to prevent clinical class drift.
+                  Re-architected into a leakage-free atomic <code>ColumnTransformer → LogisticRegression</code> <code>Pipeline</code> (<code>artifacts/hypertension_pipeline.joblib</code>) fitted inside 5-fold stratified CV on a reproducible ACC/AHA-calibrated synthetic cohort (<code>n=2,400</code>: <strong>89.06% CV / 89.79% holdout</strong>, <code>0.8932</code> Macro-F1, <code>0.1541</code> Brier, <strong>91.54% Crisis Recall</strong>), served via validated <code>GET /health</code> &amp; <code>POST /api/predict</code> with exact train-to-serve probability equivalence and zero dummy fallbacks.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #48475446458 · Ubuntu 24.04]
-test_serialized_model_and_high_risk_crisis_prediction: PASSED [No dummy fallback]
-Dockerfile + DEMO.md verified | 4 passed</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #49841803384 · Ubuntu 24.04 · Python 3.11]
+verify_ground_truth + ruff: PASSED [CV Acc=89.06%, Holdout Macro-F1=0.8932, Crisis=91.54%]
+test_atomic_pipeline_loaded_and_train_serve_equivalence: PASSED [diff &lt; 1e-5]
+4 passed in 2.94s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/hypertension-risk-assessment" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
+                  <a href="https://github.com/Amanatar/hypertension-risk-assessment/actions" target="_blank" rel="noopener" class="drawer-btn">Inspect Live CI Run ↗</a>
                 </div>
               </div>
             </div>
@@ -1149,7 +1153,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">FINANCIAL NLP</span>
-                <span class="trust-badge">CI #49603403095</span>
+                <span class="trust-badge">CI #49843529795</span>
               </div>
               <h3>FinFaithful-RAG Benchmark</h3>
               <p>480 live decoupled runs over SEC 10-K filings + XBRL CompanyFacts; 4.43/5.0 Faithfulness, 77.8% Fact Coverage, 2.2% false abstain, 100.0% trap defense.</p>
@@ -1161,7 +1165,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">DIFFERENTIAL ML</span>
-                <span class="trust-badge">CI #49586429745</span>
+                <span class="trust-badge">CI #49841953894</span>
               </div>
               <h3>Neural Bates DML Surrogate</h3>
               <p>Twin-network PyTorch option pricer supervised on Carr-Madan FFT prices &amp; Greeks (-44.5% dynamic Delta-hedging MAE, 4.0×–7.6× Vec2D FFT, 144 live SPY quotes).</p>
@@ -1173,7 +1177,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">ECONOMETRICS</span>
-                <span class="trust-badge">CI #49601773208</span>
+                <span class="trust-badge">CI #49843078896</span>
               </div>
               <h3>TRACE-Fin &amp; Kronos v1.0.0</h3>
               <p>0.956 ^IRX Excess Sharpe (11.31% MaxDD, 93.30% stress ACI, 0 leaks) across 1,772 OOS days, plus private Kronos v2.0 return-scaled HAC uncertainty audit.</p>
@@ -1401,8 +1405,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
               <span>Hyderabad, India (Remote)</span>
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
-              <li>Built 4-stage clinical hypertension risk stratification system (<strong>Normal, Stage-1, Stage-2, Crisis</strong>) served via calibrated <strong>Flask</strong> web interface (<code>github.com/Amanatar/hypertension-risk-assessment</code>).</li>
-              <li>Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact to prevent clinical class drift, verified via automated <strong>pytest</strong> suites in GitHub Actions CI.</li>
+              <li>Built 4-stage clinical hypertension risk stratification system (<strong>Normal, Stage-1, Stage-2, Crisis</strong>) powered by a single atomic <code>ColumnTransformer</code> <code>Pipeline</code> (89.79% holdout accuracy, 91.54% Crisis recall) and validated Flask REST/UI endpoints (CI #49841803384).</li>
             </ul>
 
             <div style="display:flex; justify-content:space-between; font-weight:700; font-size:8.8pt;">
@@ -1421,7 +1424,7 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
           <h2 class="resume-sec">Selected Empirical Systems &amp; Research (9/9 Public Code Repos CI Verified)</h2>
           <div style="margin-bottom:6pt;">
             <div style="font-weight:700; font-size:8.8pt;">
-              FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (CI #49603403095)
+              FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (CI #49843529795)
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
               <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks) with decoupled generator/judge, deterministic <code>numeric_verifier.py</code>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup.</li>
@@ -1429,14 +1432,14 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             </ul>
 
             <div style="font-weight:700; font-size:8.8pt;">
-              Neural Bates DML: Sobolev Pricing &amp; Dynamic Hedging Surrogate (CI #49586429745)
+              Neural Bates DML: Sobolev Pricing &amp; Dynamic Hedging Surrogate (CI #49841953894)
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
               <li>Twin-network PyTorch surrogate for 10-D Bates SVJD trained on Carr-Madan FFT prices &amp; Greeks (<code>1.544 ms</code> batch): cuts 250-path 30d hedging Delta MAE <strong>44.5%</strong> vs. Price-Only MLP (121× faster than FFT), runs <strong>4.0×–7.6×</strong> vs. Vectorized 2D FFT (6.1–28.4 bps Hybrid), and calibrates <strong>144 live SPY quotes</strong> in 1.28 s L-BFGS (^IRX + PCP carry).</li>
             </ul>
 
             <div style="font-weight:700; font-size:8.8pt;">
-              TRACE-Fin (CI #49601773208) &amp; Kronos (Private v2.0): Point-in-Time Conformal Econometrics
+              TRACE-Fin (CI #49843078896) &amp; Kronos (Private v2.0): Point-in-Time Conformal Econometrics
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
               <li>Walk-forward replay (1,772 OOS days, <code>^IRX</code> T-bill excess, <code>OnlineGaussianHMM</code>, coupled Gibbs–Candès ACI): <strong>0.956 Excess Sharpe</strong> (vs. 0.861 Trend &amp; 0.716 B&amp;H), <strong>11.31% Max DD</strong> (PSR 0.994), <strong>93.30% stress ACI</strong>, and 0 leaks.</li>

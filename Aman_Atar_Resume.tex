@@ -77,8 +77,7 @@ Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks M
 \noindent\textbf{TheSmartBridge} \hfill \textbf{Nov 2025 -- Jan 2026}\\
 \textit{Machine Learning Engineer Intern} \hfill \textit{Hyderabad, India (Remote)}
 \begin{itemize}
-    \item Built an end-to-end 4-stage clinical hypertension risk stratification system (\textbf{Normal, Stage-1, Stage-2, Crisis}) served via a calibrated \textbf{Flask} web interface (\href{https://github.com/Amanatar/hypertension-risk-assessment}{github.com/Amanatar/hypertension-risk-assessment}).
-    \item Locked train-to-inference feature scaling invariants inside a single serialized preprocessing artifact to prevent distribution drift across clinical classes, verified via automated \textbf{pytest} HTTP 200 smoke suites in GitHub Actions CI.
+    \item Built 4-stage clinical hypertension risk stratification via an atomic \textbf{ColumnTransformer Pipeline} (\textbf{89.79\% holdout}, 0.1541 Brier, \textbf{91.54\% Crisis recall}) and validated Flask REST/UI service (\href{https://github.com/Amanatar/hypertension-risk-assessment}{hypertension-risk-assessment} $\cdot$ CI \#49841803384).
 \end{itemize}
 \vspace{1pt}
 
@@ -90,20 +89,20 @@ Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks M
 
 % SELECTED SYSTEMS & RESEARCH
 \section*{SELECTED EMPIRICAL SYSTEMS \& RESEARCH (9/9 PUBLIC CODE REPOS CI VERIFIED)}
-\noindent\textbf{FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark} \ $\cdot$ \ \href{https://github.com/Amanatar/FinFaithful-RAG}{github.com/Amanatar/FinFaithful-RAG} (CI \#49603403095)
+\noindent\textbf{FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark} \ $\cdot$ \ \href{https://github.com/Amanatar/FinFaithful-RAG}{github.com/Amanatar/FinFaithful-RAG} (CI \#49843529795)
 \begin{itemize}
     \item Evaluated 4 retrieval tiers across \textbf{480 live runs} (120 Form 10-K questions over \textbf{AAPL, MSFT, NVDA, JPM, GOOGL}) with decoupled generator/judge, deterministic \texttt{numeric\_verifier.py}, and offline/live \textbf{SEC EDGAR CompanyFacts XBRL} lookup.
     \item Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (\textbf{72.2\% HitRate@5}) with XBRL facts, slashing \textbf{False Abstention 42.2\% $\rightarrow$ 2.2\%} and lifting \textbf{Faithfulness to 4.43/5.0} (\textbf{77.8\%} fact cov., \textbf{93.9\%} citations, \textbf{100.0\%} traps).
 \end{itemize}
 \vspace{1pt}
 
-\noindent\textbf{Neural Bates DML: Sobolev Pricing \& Dynamic Hedging Surrogate} \ $\cdot$ \ \href{https://github.com/Amanatar/neural-bates-dml}{github.com/Amanatar/neural-bates-dml} (CI \#49586429745)
+\noindent\textbf{Neural Bates DML: Sobolev Pricing \& Dynamic Hedging Surrogate} \ $\cdot$ \ \href{https://github.com/Amanatar/neural-bates-dml}{github.com/Amanatar/neural-bates-dml} (CI \#49841953894)
 \begin{itemize}
     \item Twin-network \textbf{PyTorch} surrogate for 10-D \textbf{Bates SVJD} trained on \textbf{Carr-Madan FFT} prices \& Greeks (\textbf{1.544 ms / batch}): cuts 250-path 30d hedging Delta MAE \textbf{44.5\%} vs. Price-Only MLP (\textbf{121$\times$} faster than FFT), runs \textbf{4.0$\times$--7.6$\times$} vs. Vectorized 2D FFT (6.1--28.4 bps Hybrid), and fits \textbf{144 live SPY quotes} in \textbf{1.28 s} L-BFGS (\^{}IRX + PCP carry).
 \end{itemize}
 \vspace{1pt}
 
-\noindent\textbf{TRACE-Fin \& Kronos: Point-in-Time Conformal Econometrics} \ $\cdot$ \ \href{https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting}{TRACE-Fin} (CI \#49601773208 $\cdot$ Kronos: Private v2.0)
+\noindent\textbf{TRACE-Fin \& Kronos: Point-in-Time Conformal Econometrics} \ $\cdot$ \ \href{https://github.com/Amanatar/auditable-regime-aware-agentic-forecasting}{TRACE-Fin} (CI \#49843078896 $\cdot$ Kronos: Private v2.0)
 \begin{itemize}
     \item Walk-forward replay (1,772 OOS days, \texttt{\^{}IRX} T-bill excess, \texttt{OnlineGaussianHMM}, coupled Gibbs--Cand\`{e}s ACI): \textbf{0.956 Excess Sharpe} (vs. 0.861 Trend \& 0.716 B\&H), \textbf{11.31\% Max DD} (PSR 0.994), \textbf{93.30\% stress ACI}, 0 leaks; private Kronos cuts Max DD \textbf{30\%} ($< 3.33\times 10^{-16}$) \& halves Winkler under return ACI.
 \end{itemize}
@@ -111,7 +110,7 @@ Machine Learning \& Quantitative Systems Engineer and \textbf{Kaggle Notebooks M
 
 \noindent\textbf{Competitive ML Systems: LLM Behavioral Forensics \& Gold Kernels} \ $\cdot$ \ \href{https://www.kaggle.com/amanatar}{kaggle.com/amanatar}
 \begin{itemize}
-    \item Reached \textbf{0.684 Public LB (Rank 353 / 5,728, Top 6\%)} in \textit{Name That LLM} via \texttt{Q3-8B}/\texttt{WeMM-4B} embeddings, Soft-Sinkhorn transport, ATLAS subspace scoring, and 4-view \texttt{LinearSVC} (539k sparse features); built \texttt{ionwraith-v18} over 324,884 MS/MS spectra in \textit{CASMI 2026}; authored 4 Gold notebooks led by \texttt{ans-verifys} (\textbf{749+ upvotes}).
+    \item Built \textbf{Alpha Seeker v2.0} (CI \#49843569286) using Google ADK + A2A DSR falsification across 24,420 asset-days (\textbf{0.895 OOS Sharpe / 8.17\% DD} on ETF rotation); reached \textbf{0.684 LB} (Top 6\%) in \textit{Name That LLM} \& authored 4 Gold notebooks.
 \end{itemize}
 
 % EDUCATION
