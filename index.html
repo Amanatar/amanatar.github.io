@@ -775,12 +775,12 @@ test_vectorized_fft_calibration_and_hedging_backtest: PASSED [-44.5% Hedge Delta
             <div class="work-row-summary">
               <span class="work-idx">03</span>
               <div class="work-info">
-                <h3>FinFaithful-RAG: 480-Run SEC EDGAR 10-K Benchmark</h3>
-                <span class="work-sub">Decoupled LLM-as-a-Judge benchmark over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks.</span>
+                <h3>FinFaithful-RAG: Zero-API Guardrail SDK, CLI &amp; 480-Run 10-K Benchmark</h3>
+                <span class="work-sub">Installable Python SDK (`finfaithful`), BYOD table chunker &amp; decoupled judge over AAPL/MSFT/NVDA/JPM/GOOGL 10-Ks.</span>
               </div>
               <div class="work-tags">
-                <span class="tag-pill">FAISS</span>
-                <span class="tag-pill">BM25</span>
+                <span class="tag-pill">finfaithful SDK</span>
+                <span class="tag-pill">FAISS + BM25</span>
                 <span class="tag-pill">Cross-Encoder</span>
               </div>
               <div class="work-meta-right">
@@ -791,12 +791,12 @@ test_vectorized_fft_calibration_and_hedging_backtest: PASSED [-44.5% Hedge Delta
             <div class="work-row-drawer">
               <div class="drawer-content">
                 <p class="drawer-desc">
-                  Evaluated 4 retrieval modes across 480 live runs over 120 Form 10-K questions. Eliminated single-paragraph prose truncation wipes, added deterministic <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (<code>xbrl_lookup.py</code>) + multi-model Groq failover, slashing <strong>False Abstention from 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>4.70/5.0</strong> Relevance, <strong>77.8%</strong> Numeric Fact Coverage, <strong>93.9%</strong> citation validity) alongside <strong>72.2% HitRate@5</strong> and <strong>100.0% trap abstention</strong>.
+                  Packaged as an installable zero-API-key Python SDK &amp; CI CLI (<code>AuditEngine</code>, <code>TableAwareChunker</code>, <code>HybridRAGEngine</code>, <code>finfaithful audit-jsonl --strict</code>) alongside a 480-run audited SEC Form 10-K benchmark. Eliminated single-paragraph prose truncation wipes and added deterministic <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (<code>xbrl_lookup.py</code>) + Groq failover, slashing <strong>False Abstention from 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>4.70/5.0</strong> Relevance, <strong>77.8%</strong> Numeric Fact Coverage, <strong>93.9%</strong> citation validity) alongside <strong>72.2% HitRate@5</strong> and <strong>100.0% trap abstention</strong>.
                 </p>
-                <div class="drawer-ci-box">[GitHub Actions Run #49843529795 · Ubuntu 24.04 · Python 3.11]
-verify_ground_truth (480/480 JSONL) + ruff: PASSED [4.43 Faith / 77.8% FactCov / 2.2% FalseAbstain]
-GAAP parenthetical negative parsing + trimmer + xbrl_lookup invariants: PASSED
-13 passed in 14.84s</div>
+                <div class="drawer-ci-box">[GitHub Actions Run #50066478505 · Ubuntu Latest · Python 3.11]
+verify_ground_truth (480/480 JSONL) + ruff + examples/*.py + finfaithful benchmark: PASSED
+GAAP parenthetical negative parsing + table chunker + BYOD RRF + CLI --strict gates: PASSED
+20 passed in 10.35s</div>
                 <div class="drawer-actions">
                   <a href="https://github.com/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn">Visit Repository ↗</a>
                   <a href="https://huggingface.co/spaces/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="drawer-btn" style="color:var(--accent);">Live Hugging Face Space ↗</a>
@@ -1153,10 +1153,10 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
             <div>
               <div class="trust-card-top">
                 <span class="font-mono muted" style="font-size:0.72rem;">FINANCIAL NLP</span>
-                <span class="trust-badge">CI #49843529795</span>
+                <span class="trust-badge">CI #50066478505</span>
               </div>
-              <h3>FinFaithful-RAG Benchmark</h3>
-              <p>480 live decoupled runs over SEC 10-K filings + XBRL CompanyFacts; 4.43/5.0 Faithfulness, 77.8% Fact Coverage, 2.2% false abstain, 100.0% trap defense.</p>
+              <h3>FinFaithful-RAG SDK &amp; Benchmark</h3>
+              <p>Installable zero-API guardrail SDK &amp; <code>finfaithful --strict</code> CLI + 480-run SEC 10-K benchmark: 4.43/5.0 Faithfulness, 77.8% Fact Coverage, 2.2% false abstain, 100.0% trap defense.</p>
             </div>
             <a href="https://huggingface.co/spaces/Amanatar/FinFaithful-RAG" target="_blank" rel="noopener" class="trust-link">Explore Live Space ↗</a>
           </div>
@@ -1424,10 +1424,10 @@ CASMI 2026: ionwraith-v18 over 324,884 MS/MS spectra</div>
           <h2 class="resume-sec">Selected Empirical Systems &amp; Research (9/9 Public Code Repos CI Verified)</h2>
           <div style="margin-bottom:6pt;">
             <div style="font-weight:700; font-size:8.8pt;">
-              FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark (CI #49843529795)
+              FinFaithful-RAG: Zero-API SDK, CLI &amp; 480-Run SEC 10-K Benchmark (CI #50066478505)
             </div>
             <ul style="margin:0 0 4pt 12pt; font-size:8.5pt; line-height:1.3;">
-              <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 audited questions over AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks) with decoupled generator/judge, deterministic <code>numeric_verifier.py</code>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup.</li>
+              <li>Built an installable zero-API Python SDK &amp; CLI (<code>AuditEngine</code>, <code>TableAwareChunker</code>, <code>HybridRAGEngine</code>, <code>finfaithful --strict</code>) alongside <strong>480 live benchmark runs</strong> across AAPL, MSFT, NVDA, JPM, GOOGL Form 10-Ks.</li>
               <li>Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (<strong>72.2% HitRate@5</strong>) with XBRL lookup, slashing <strong>False Abstention 42.2% → 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>77.8%</strong> fact cov., <strong>93.9%</strong> citations, <strong>100.0% trap abstention</strong>).</li>
             </ul>
 

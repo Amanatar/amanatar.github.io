@@ -195,11 +195,11 @@
   <h2>Selected Empirical Systems &amp; Research (9/9 Public Code Repos CI Verified)</h2>
 
   <div class="entry-head">
-    <span><strong>FinFaithful-RAG: 480-Run SEC EDGAR 10-K Hybrid RAG + XBRL Benchmark</strong> | <em>FAISS, BM25, Cross-Encoder, XBRL</em></span>
+    <span><strong>FinFaithful-RAG: Zero-API Guardrail SDK, CLI &amp; 480-Run 10-K Benchmark</strong> | <em>finfaithful SDK, FAISS, BM25, XBRL</em></span>
     <span class="mono">github.com/Amanatar/FinFaithful-RAG</span>
   </div>
   <ul>
-    <li>Evaluated 4 retrieval tiers across <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) with decoupled generator/judge, deterministic <span class="mono">numeric_verifier.py</span>, and offline/live <strong>SEC EDGAR CompanyFacts XBRL</strong> lookup (CI #49843529795).</li>
+    <li>Shipped an installable zero-API Python SDK &amp; CI CLI (<span class="mono">AuditEngine</span>, <span class="mono">TableAwareChunker</span>, <span class="mono">HybridRAGEngine</span>) alongside <strong>480 live runs</strong> (120 Form 10-K questions over <strong>AAPL, MSFT, NVDA, JPM, GOOGL</strong>) &amp; XBRL lookup (CI #50066478505).</li>
     <li>Eliminated single-paragraph trimmer truncation and paired Hybrid RRF + Cross-Encoder (<strong>72.2% HitRate@5</strong>) with XBRL lookup, slashing <strong>False Abstention 42.2% &rarr; 2.2%</strong> and lifting <strong>Faithfulness to 4.43/5.0</strong> (<strong>77.8%</strong> fact cov., <strong>93.9%</strong> citations, <strong>100.0% traps</strong>).</li>
   </ul>
 
