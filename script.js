@@ -933,8 +933,8 @@ PROFESSIONAL EXPERIENCE:
    - Built Student Mental Health Companion (featured capstone), pairing Gemini API with VADER sentiment routing and deterministic offline crisis fallbacks.
 
 SELECTED EMPIRICAL SYSTEMS & RESEARCH (9/9 PUBLIC CODE REPOS CI VERIFIED):
-- FinFaithful-RAG: Zero-API Financial RAG Guardrail SDK, CLI & 480-Run SEC 10-K Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #50066478505)
-  Installable SDK (AuditEngine, TableAwareChunker, HybridRAGEngine) + 480 SEC 10-K runs: 4.43/5.0 Faithfulness (4.70 Relevance, 77.8% Fact Coverage, 93.9% citations), cut false abstentions from 42.2% -> 2.2%, and kept 100.0% trap defense.
+- FinFaithful-RAG: Zero-API Financial RAG Guardrail SDK, CLI & 480-Run SEC 10-K Benchmark (github.com/Amanatar/FinFaithful-RAG · CI #50070083535)
+  Installable SDK (ClaimAudit lineage, self-healing auto_repair=True, TableAwareChunker, HybridRAGEngine, SARIF v2.1.0 CI CLI, 12/12 stress suite) + 480 SEC 10-K runs: 4.43/5.0 Faithfulness, 77.8% Fact Coverage, 93.9% citations, 2.2% false abstain, 100.0% trap defense.
 - Neural Bates DML: Sobolev Differential ML Option Pricing & Hedging Surrogate (github.com/Amanatar/neural-bates-dml · CI #49841953894)
   Twin-network PyTorch surrogate for 10-D Bates SVJD (-36.0% OOS Delta RMSE, 1.544 ms CPU batch): cuts 250-path 30d hedging Delta MAE 44.5% vs Price-Only MLP (121x faster than FFT), runs 4.0x-7.6x vs Vectorized 2D FFT (6.1-28.4 bps Hybrid), and calibrates 144 live RTH SPY quotes in 1.28s L-BFGS (^IRX + PCP carry).
 - TRACE-Fin (github.com/Amanatar/auditable-regime-aware-agentic-forecasting · CI #49843078896) & Kronos (Private v2.0): Conformal Econometrics
